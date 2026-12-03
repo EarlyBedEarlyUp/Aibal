@@ -69,7 +69,7 @@ All models support the four creation modes, automatic duration, audio, watermark
 
 | Field | How it works |
 | --- | --- |
-| **API key** | Lists only active Keys that belong to a Seedance group, shown in masked form. After you switch Keys, upload your media again. |
+| **API key** | Lists only Keys in a Seedance video balance group that are active, unexpired, and within quota. The group must also be enabled. Keys are shown in masked form. After you switch Keys, upload your media again. |
 | **Model** | Choose from the list. The options depend on the selected Key. |
 | **Duration** | Whole seconds; the range depends on the model. You can also turn on **Automatic duration** and let the model decide. |
 | **Resolution** | The options depend on the model. Higher settings increase cost and waiting time. |
@@ -312,7 +312,7 @@ After your balance or Key quota runs out, you can still query and cancel tasks t
 
 ### The generate button is disabled, or no Key is available
 
-Select a Key first, then enter a prompt and add media as the selected creation mode requires. Media must be **Active**, and your balance must be at least the **Pre-hold amount**. Video generation also requires a Key in a Seedance video balance group. Having a balance or being able to call text models does not mean video access is enabled.
+Select a Key first, then enter a prompt and add media as the selected creation mode requires. Media must be **Active**, and your balance must be at least the **Pre-hold amount**. Video generation also requires a Key in a Seedance video balance group. Keys that are disabled, expired, out of quota, or in a disabled group do not appear in the list. Having a balance or being able to call text models does not mean video access is enabled.
 
 ### Can I cancel after submitting
 

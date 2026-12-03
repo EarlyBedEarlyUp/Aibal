@@ -11,7 +11,7 @@ Describe an image in the browser or call the same capability from your applicati
 - Check your account balance and Key quota; [top up](/en/recharge) if needed. Web generation also incurs usage charges.
 - Upload only images you have permission to process. Keep passwords, identity documents, and other sensitive content out of your references.
 
-Available models, parameters, and pricing follow the current console. This guide uses the online studio's default model, `gpt-image-2.6-sunburst`.
+Available models, parameters, and pricing follow the current console. Image Studio offers two kinds of models: the GPT Image family and Seedream 5.5. The group of your API Key decides which models you can select. The steps in this guide use the default model, `gpt-image-2.6-sunburst`, and describe the differences for Seedream 5.5 separately. In this guide, a Seedream group means a group that supports Seedream, listed after you select **Chinese AI** under **Provider** when you create an API Key.
 
 ## Generate images in the browser
 
@@ -21,10 +21,15 @@ Available models, parameters, and pricing follow the current console. This guide
 
 <Steps>
   <Step title="Open Image Studio">
-    Open [Image Studio](https://aibal.ai/image-studio) and select an **API Key** in the settings area. The list shows only Keys bound to an OpenAI group that supports image generation. Keys that are disabled, out of quota, expired, or in a disabled group appear grayed out and cannot be selected. If the page reports that no API Key is available for image generation, choose **Create API Key**, create a matching Key, then return.
+    Open [Image Studio](https://aibal.ai/image-studio) and select an **API Key** in the settings area. The list shows only Keys bound to an OpenAI group that supports image generation or to a Seedream group. Keys that are disabled, out of quota, expired, or in a disabled group appear grayed out and cannot be selected. If the page reports that no API Key is available for image generation, choose **Create API Key**, create a matching Key, then return.
+  </Step>
+  <Step title="Choose a model">
+    Select a model from the **Model** list. A Key in an OpenAI group shows the four GPT Image models. A Key in a Seedream group shows only **Seedream 5.5**. To use the other kind of model, switch to a Key in the matching group first.
   </Step>
   <Step title="Choose image settings">
-    For your first image, keep **Ratio and size: Auto**, **Quality: Auto**, **Output count: 1**, and **Output format: PNG**. Grayed-out sizes are unavailable; a visible option does not necessarily mean it is supported.
+    With a GPT Image model, keep **Ratio and size: Auto**, **Quality: Auto**, **Output count: 1**, and **Output format: PNG** for your first image. Grayed-out sizes are unavailable; a visible option does not necessarily mean it is supported.
+
+    With Seedream 5.5, keep **Ratio and size: Auto**, **Resolution: 2K**, and **Output format: PNG** for your first image.
   </Step>
   <Step title="Describe your image">
     Enter a **Prompt** describing the subject, scene, composition, and style. For example: “An orange kitten by a sunny window, soft afternoon light, blurred green plants in the background, watercolor illustration, no text.”
@@ -40,10 +45,14 @@ Available models, parameters, and pricing follow the current console. This guide
 </Steps>
 
 <Warning>
-The current Image Studio result list belongs to this page session. Download images before refreshing or leaving. Closing the page does not mean upstream generation has been canceled.
+The current Image Studio result list belongs to this page session. Download images before refreshing or leaving. Closing the page does not mean generation has been canceled.
 </Warning>
 
 ### Choose parameters
+
+The settings on the page depend on the selected model. After you switch Keys, if the current model is not in the new list, the page selects the first model in the list and resets the settings to that model's defaults. Your prompt and reference images are kept.
+
+#### GPT Image models
 
 <Frame caption="Image settings: resolution, quality, output count, format, compression, and background.">
   <img src="/images/text-to-image-options-en.png" alt="Image settings showing Auto resolution, quality, output count, output format, compression, and background" />
@@ -59,11 +68,25 @@ The current Image Studio result list belongs to this page session. Download imag
 | **Compression** | Applies only to JPEG / WebP. Lower values compress more strongly; PNG ignores this setting. |
 | **Background** | Auto or Opaque. Auto does not guarantee a transparent background. |
 
+#### Seedream 5.5
+
+| Field | How to use it |
+| --- | --- |
+| **Model** | Only **Seedream 5.5**. The matching API model name is `seedream-5-5`. |
+| **Ratio and size** | **Auto** (default), 1:1, 3:2, 2:3, 16:9, or 9:16. With Auto, the model decides the aspect ratio. |
+| **Resolution** | 1K, 2K (default), or 3K. The charge depends on the resolution. |
+| **Output format** | PNG (default) or JPEG. |
+| **Background** | Auto or Transparent. When you select Transparent, the output format is fixed to PNG. |
+
+Seedream 5.5 generates one image per request. The page does not show **Quality**, **Output count**, or **Compression** for this model.
+
 ### Edit with reference images
 
 Click **Add reference images (optional)** and upload PNG, JPEG, or WebP files. You can add up to 4 references, no more than 10MB each and 40MB in total. With several images, use **Set as main** to choose the main reference; use **Remove** to discard one.
 
 Describe the intended change, such as “Keep the subject and composition; replace the background with light blue.” Click **Generate**, then preview and download as above. You can also select **Use as reference** on an existing result.
+
+With Seedream 5.5, each reference image is charged separately, so more references mean a higher charge.
 
 ## Generate images through the API
 
@@ -113,6 +136,67 @@ curl --fail-with-body https://aibal.ai/v1/images/edits \
 
 Repeat `-F "image[]=@..."` for additional references. Save the response in the same way as for text-to-image generation.
 
+### Call Seedream 5.5
+
+Seedream 5.5 uses the same two endpoints. Set the model name to `seedream-5-5` and use an API Key in a Seedream group: when you create the Key, select **Chinese AI** under **Provider**, then select a group that supports Seedream. A Key in an OpenAI group cannot call this model.
+
+```bash
+curl --fail-with-body https://aibal.ai/v1/images/generations \
+  -H "Authorization: Bearer $AIBAL_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "seedream-5-5",
+    "prompt": "An orange kitten by a sunny window, watercolor illustration, no text",
+    "size": "2K",
+    "output_format": "png",
+    "response_format": "b64_json"
+  }' \
+  -o image-response.json
+```
+
+| Parameter | Description |
+| --- | --- |
+| `size` | To set only the resolution, use `1K`, `2K`, or `3K`; the model decides the aspect ratio. To set the aspect ratio, use `1:1`, `3:2`, `2:3`, `16:9`, or `9:16`, and set the resolution with `resolution`. |
+| `resolution` | `1K`, `2K`, or `3K`. Use it only when `size` is an aspect ratio. |
+| `output_format` | `png` or `jpeg`. |
+| `background` | `auto` or `transparent`. A transparent background works only with `png`; with `jpeg` the request returns `400`. |
+| `response_format` | With `b64_json`, the image is returned as Base64 and you can save it with the Python command above. Without it, the image may be returned as a `url`. |
+
+For example, to generate a 16:9 image at 2K, replace `size` in the request with these two fields:
+
+```json
+{
+  "size": "16:9",
+  "resolution": "2K"
+}
+```
+
+To edit with reference images, you can send them in two ways:
+
+- Upload local files: use the image-edit command above, change `model` to `seedream-5-5`, and add `--form-string "size=2K"`.
+- Use public image links: send JSON to the same edit endpoint and list the links in `image_urls`.
+
+```bash
+curl --fail-with-body https://aibal.ai/v1/images/edits \
+  -H "Authorization: Bearer $AIBAL_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "seedream-5-5",
+    "prompt": "Keep the subject and replace the background with light blue",
+    "image_urls": ["https://example.com/reference.png"],
+    "size": "2K",
+    "response_format": "b64_json"
+  }' \
+  -o image-response.json
+```
+
+Before you call the API, note the following:
+
+- The charge is calculated from the resolution of each output image, and each reference image is charged separately. See [usage records](https://aibal.ai/usage) for the actual charge.
+- Seedream 5.5 does not support streaming. Do not set `stream` in the request.
+- A Key in a Seedream group can call only the image endpoints and `GET /v1/models`. Other endpoints, such as text chat, return `404`.
+- If your client uses the `/api/v3/images/generations` path format, send the request to `https://aibal.ai/api/v3/images/generations`. It accepts the same request body, returns the same structure, and is available only to Keys in a Seedream group.
+
 ### Special notes for Codex
 
 #### Clients with an image executor
@@ -156,11 +240,15 @@ Confirm that the execution environment can read the variable and make network re
 
 ### No API Key available for image generation, or permission denied
 
-Image Studio lists only Keys bound to an OpenAI group that supports image generation. Check that your Key is active, unexpired, within quota, and in an enabled group that supports the image model. Signing in does not grant every Key image access. See [Create an API Key](/en/create-api-key).
+Image Studio lists only Keys bound to an OpenAI group that supports image generation or to a Seedream group. Check that your Key is active, unexpired, within quota, and in an enabled group that supports the image model. Signing in does not grant every Key image access. See [Create an API Key](/en/create-api-key).
 
 ### Why are fixed sizes unavailable?
 
-The page disables sizes that cannot currently be returned as requested. Keep **Auto** and check the actual file dimensions. Do not bypass unavailable options by modifying request parameters.
+With a GPT Image model, the page disables sizes that cannot currently be returned as requested. Keep **Auto** and check the actual file dimensions. Do not bypass unavailable options by modifying request parameters. To choose the aspect ratio and resolution yourself, use Seedream 5.5.
+
+### The model I want is not in the list
+
+The **Model** list depends on the group of the selected Key. A Key in an OpenAI group shows only GPT Image models. A Key in a Seedream group shows only **Seedream 5.5**. Switch to a Key in the matching group in the **API Key** list. If you do not have one, [create an API Key](/en/create-api-key) first.
 
 ### What if the request fails, is rate limited, or has an unknown outcome?
 
