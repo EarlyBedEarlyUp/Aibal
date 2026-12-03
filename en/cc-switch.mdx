@@ -1,114 +1,178 @@
 ---
-title: "cc-switch"
-description: "Add and switch aibal.ai providers for Codex or Claude Code in CC Switch"
+title: "CC Switch"
+description: "Import your aibal.ai API key into CC Switch to save and switch configurations for Codex or Claude Code"
 ---
 
-CC Switch manages provider configurations for coding tools. It is not a model service and does not replace installing Codex or Claude Code. This guide configures the two tools separately; choose the one you need.
+CC Switch is a desktop app that saves and switches service configurations for coding tools. It does not provide models, and it does not replace installing Codex or Claude Code. This page covers two ways to set it up: import from the console in one click, or add a provider manually in CC Switch.
 
 ## Before you start
 
-- [Create an API Key](/en/create-api-key) with the correct group and model for your tool.
-- Download an installer for your operating system and CPU architecture from [official CC Switch Releases](https://github.com/farion1231/cc-switch/releases), then follow its installation instructions.
+- [Create an API key](/en/create-api-key) in a group that supports your target tool. Available models, prices, and quotas are those currently shown in the console.
+- Download the installer that matches your operating system and CPU architecture from the [official CC Switch Releases](https://github.com/farion1231/cc-switch/releases) and install it.
 - Install [Codex CLI](/en/codex) or [Claude Code](/en/claude-code).
 
-On first launch, preserve or import existing configurations before making changes. Button names and positions can vary by CC Switch version.
+The first time you start CC Switch, keep or import your existing configurations so you do not overwrite a service you still use. Button names and positions in CC Switch can change between versions. Follow the version you installed.
 
-## Add an aibal.ai provider
+## Import from the console
 
 <Steps>
-  <Step title="Choose the target application">
-    Open CC Switch and select **Codex** or **Claude Code** in the application selector. Use an application-specific provider so each tool keeps its own settings.
+  <Step title="Open the API Keys page">
+    Sign in to [aibal.ai](https://aibal.ai/login) and click **API Keys** in the sidebar.
   </Step>
-  <Step title="Open the add-provider form">
-    Click **+** / **Add provider** at the top right, choose an **application-specific provider**, then **Custom**. Name it `aibal.ai - Codex` or `aibal.ai - Claude Code`.
+  <Step title="Click Import to CCS">
+    Click **Import to CCS** in the row of the key you want to use.
+
+    If the row has no **Import to CCS** button, follow [Add a provider manually](#add-a-provider-manually) instead.
   </Step>
-  <Step title="Enter the client configuration">
-    Use the **Codex configuration** or **Claude Code configuration** below. If the console's **Use Key** provides a dedicated endpoint, use that address. The two clients use different base addresses; do not copy one directly into the other.
+  <Step title="Select the client">
+    For a key in an Antigravity group, a **Select Client** dialog opens. Choose **Claude Code** or **Gemini CLI**.
+
+    Keys in other groups skip this step. The console chooses the application as shown in the table below.
   </Step>
-  <Step title="Save and enable">
-    Click **Add**, return to the main screen, and click **Enable** on your new provider. Close the old client session and launch the target CLI again so it reads the new configuration.
+  <Step title="Allow the browser to open CC Switch">
+    When the browser asks whether to open CC Switch, allow it. Then confirm the import in CC Switch as prompted.
+
+    If the page shows **CC-Switch is not installed or the protocol handler is not registered**, install CC Switch, then click **Import to CCS** again.
   </Step>
-  <Step title="Verify the first request">
-    Ask the tool: “Reply only Connection successful. Do not read or edit files or run commands.” Check the matching key, model and time in aibal.ai **Usage** afterward. Saving a configuration does not verify a call, and test messages may incur charges.
+  <Step title="Enable the provider and verify">
+    Find the imported provider in CC Switch and click **Enable**. Then complete the check in [Verify the first call](#verify-the-first-call).
   </Step>
 </Steps>
 
-## Codex configuration
+The imported configuration goes to the matching application in CC Switch:
 
-With **Codex** selected, enter these values in the form or configuration editor:
-
-| Field | Value |
+| Key's group | Application it is imported into |
 | --- | --- |
-| Name | `aibal.ai - Codex` |
-| API Key | Your aibal.ai key for the current group |
-| Base URL / endpoint | `https://aibal.ai/v1` |
-| Model | Full available text model ID from the console |
-| Protocol | `responses` |
+| OpenAI | Codex |
+| Gemini | Gemini CLI |
+| Antigravity | Claude Code or Gemini CLI, whichever you chose in **Select Client** |
+| Grok | Grok Build |
+| Other groups | Claude Code |
 
-If your version offers **auth.json** and **config.toml** editors, use the paired examples below. Replace the key and model placeholders, and save them only in your local CC Switch installation.
+<Warning>
+The import link contains your full key. Do not copy or forward the link, and do not show it in a screen recording or screenshot.
+</Warning>
+
+## Add a provider manually
+
+<Steps>
+  <Step title="Choose the application">
+    Open CC Switch and select **Codex** or **Claude Code** in the application selector.
+  </Step>
+  <Step title="Open the add-provider panel">
+    Click **+** or **Add provider** at the top right, choose an **application-specific provider**, then choose **Custom**.
+  </Step>
+  <Step title="Enter a name">
+    Name the provider `aibal.ai - Codex` or `aibal.ai - Claude Code` so you can tell them apart later.
+  </Step>
+  <Step title="Enter the configuration">
+    Fill in the values from [Codex configuration](#codex-configuration) or [Claude Code configuration](#claude-code-configuration) below. The two tools write the address differently, so do not copy one into the other.
+  </Step>
+  <Step title="Save and enable">
+    Click **Add** to save. Return to the main screen, find the provider, and click **Enable**.
+  </Step>
+</Steps>
+
+### Codex configuration
+
+On the aibal.ai **API Keys** page, click **Use Key**, select the **Codex CLI** tab, and switch **Codex authentication mode** to **Compatibility mode**. The dialog generates two blocks: `config.toml` and `auth.json`.
+
+Paste the two blocks into the **config.toml** and **auth.json** editors in CC Switch. They match the examples below, with `YOUR_API_KEY` and `YOUR_MODEL_ID` already replaced by your key and model ID.
+
+`config.toml`:
+
+```toml
+model_provider = "OpenAI"
+model = "YOUR_MODEL_ID"
+review_model = "YOUR_MODEL_ID"
+web_search = "live"
+
+[sandbox_workspace_write]
+network_access = true
+
+[model_providers.OpenAI]
+name = "OpenAI"
+base_url = "https://aibal.ai/v1"
+model_catalog_url = "https://aibal.ai/v1/models"
+wire_api = "responses"
+requires_openai_auth = true
+
+[features]
+api_key_model_discovery = true
+goals = true
+```
 
 `auth.json`:
 
 ```json
 {
-  "OPENAI_API_KEY": "YOUR_AIBAL_API_KEY"
+  "OPENAI_API_KEY": "YOUR_API_KEY"
 }
 ```
 
-`config.toml`:
+If your CC Switch version offers only a form, fill it in as follows:
 
-```toml
-model_provider = "aibal"
-model = "YOUR_AVAILABLE_MODEL_ID"
+| Form field | Value |
+| --- | --- |
+| Name | `aibal.ai - Codex` |
+| API Key | Your aibal.ai API key |
+| Endpoint | `https://aibal.ai` |
+| Model | The `model` value generated by the **Use Key** dialog |
 
-[model_providers.aibal]
-name = "aibal.ai"
-base_url = "https://aibal.ai/v1"
-wire_api = "responses"
-requires_openai_auth = true
-supports_websockets = false
-```
+The endpoint has no `/v1`. The one-click import uses the same address.
 
-This uses the `auth.json` key method from the official CC Switch guide, so `requires_openai_auth = true`. Do not also add `env_key` from our [manual Codex guide](/en/codex), which uses a different authentication method. If your group requires a model catalog file, complete that setup under **Use Key** as well.
+**Compatibility mode** appears only for keys in an OpenAI group. For the meaning of each field, see [Configuration fields in the Codex guide](/en/codex#configuration-fields).
 
-## Claude Code configuration
+### Claude Code configuration
 
-Select **Claude Code**, name the provider `aibal.ai - Claude Code`, and enter this in the custom configuration editor:
+Enter the content below in the configuration editor in CC Switch. Replace `YOUR_API_KEY` with your aibal.ai API key:
 
 ```json
 {
   "env": {
     "ANTHROPIC_BASE_URL": "https://aibal.ai",
-    "ANTHROPIC_AUTH_TOKEN": "YOUR_AIBAL_API_KEY",
-    "ANTHROPIC_MODEL": "YOUR_AVAILABLE_CLAUDE_MODEL_ID"
+    "ANTHROPIC_AUTH_TOKEN": "YOUR_API_KEY",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
   }
 }
 ```
 
-Replace both placeholders with your aibal.ai key and a Claude model supported by its group. This address does not include `/v1`. Start Claude Code and run `/status` to check the gateway address and credential source.
+These three entries match the configuration generated on the **Claude Code** tab of the **Use Key** dialog. The address has no `/v1`. For the meaning of each variable, see [Environment variables in the Claude Code guide](/en/claude-code#environment-variables).
 
-## Switching and restoring providers
+## Verify the first call
 
-Find the provider under the relevant application, click **Enable**, and start a new session. Codex and Claude Code have separate configurations; switching one does not switch the other.
+Close any open session of the target tool, start the tool again, then send:
 
-To restore your previous service, enable its saved provider. To return to an official account, select the **Official login** preset and follow that client's sign-in flow. Do not delete all settings as a recovery method.
+```text
+Reply only "Connection successful". Do not read or edit files or run commands.
+```
 
-## Common questions
+After you get an answer, click **Usage** in the aibal.ai sidebar and check the time, key, and model of this call. A saved configuration in CC Switch does not mean the call succeeded. A test message may also incur charges.
 
-### It still uses the old provider
+## Switch and restore
 
-Check the selected application, confirm the provider is enabled, and restart the client. Environment variables or CC Switch common settings may override provider values. Keep future edits in one place.
+To switch services, select the application in CC Switch, find the provider you want, click **Enable**, then start a new session. Codex and Claude Code have separate configurations, so switching one does not affect the other.
 
-### The model list is empty or discovery fails
+To go back to your previous service, enable the provider you kept. To go back to signing in with an official account, use the **Official login** preset in CC Switch, then follow the client's official sign-in flow. Do not delete all configurations as a way to restore.
 
-Available models depend on the key's group. Check the key and address, or enter the full model ID shown in **Use Key** manually. Do not substitute a model name from another provider.
+## Troubleshooting
 
-### Why do Codex and Claude Code use different addresses?
+### Requests still go to the old service after you enable a provider
 
-The clients build request paths differently. Codex uses a base address with `/v1` in this guide, while Claude Code uses the site root. An extra or missing path component can cause `404`.
+Check that you selected the right application, that the provider is enabled, and that you restarted the client. Then check whether a system environment variable or the common configuration in CC Switch overrides the provider. From now on, maintain the configuration only in CC Switch.
 
-### Can I share exported settings?
+### The model list is empty or cannot be fetched
 
-Provider configurations and backups may contain real API Keys. Do not publish them in repositories, chats or untrusted sync storage. Share only templates with keys replaced; disable an exposed key immediately.
+Available models depend on the key's group. Check the key and address first, then enter the model ID generated by the **Use Key** dialog by hand. Do not enter a model name from another service.
 
-For connection errors, see [Integration overview](/en/integrations). For CC Switch features and current UI details, see its [official user manual](https://github.com/farion1231/cc-switch/blob/main/docs/user-manual/zh/README.md).
+### Why Codex and Claude Code use different addresses
+
+The two tools build the request path differently. Claude Code appends `/v1/messages` to the address, so `ANTHROPIC_BASE_URL` is `https://aibal.ai`. Codex appends only `/responses` to `base_url`, so `base_url` in `config.toml` is `https://aibal.ai/v1`. Writing `/v1` twice returns `404`.
+
+### Can you share an exported configuration?
+
+Not as is. Provider configurations and backups contain your full API key. Share only a template in which the key is replaced by a placeholder, and never upload it to a public repository, a group chat, or an untrusted sync folder. If a key leaks, disable it on the **API Keys** page right away and create a new one.
+
+## Next steps
+
+For other connection errors, see [Integration overview](/en/integrations#troubleshooting). For CC Switch features and its current interface, see the [official CC Switch user manual](https://github.com/farion1231/cc-switch/blob/main/docs/user-manual/zh/README.md).

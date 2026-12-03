@@ -1,76 +1,90 @@
 ---
 title: "Platform overview"
-description: "Learn what aibal.ai offers and who it is for"
+description: "Learn what aibal.ai offers, what each console page does, and how to get started"
 ---
 
-aibal.ai is an AI service platform for developers, content creators, and teams. Start by generating images or videos in your browser, or configure an API key in coding tools, scripts, and your own applications.
+aibal.ai is an AI service platform. You can generate images and videos in your browser, or create an API Key and connect models to coding tools, scripts, or your own application.
 
-Top up your balance, manage API keys, choose available service groups, and review usage records in one account. Open the product at [aibal.ai](https://aibal.ai/).
+You manage top-ups, API Keys, and usage records in one account. Sign in at [aibal.ai](https://aibal.ai/).
 
 <Info>
-Available models, service groups, prices, and quotas depend on the current console. Registering does not grant access to every model or make every request free.
+Available models, groups, prices, and quotas are those currently shown in the console. Registering does not give you access to every model, and both web generation and API calls incur charges.
 </Info>
 
 ## What you can do
 
-| Your goal | Recommended guide | What it covers |
+| Your goal | Guide | What the guide covers |
 | --- | --- | --- |
-| Try AI creation without writing code | [Quick web trial](/en/web-quickstart) | Select a key, enter a prompt, and view the result |
-| Create illustrations, posters, or edit images | [Text to image](/en/text-to-image) | Browser instructions, reference images, and API examples |
-| Turn an idea into a short video | [Text to video](/en/text-to-video) | Prompts, duration, aspect ratio, task status, and downloads |
-| Use AI in coding tools | [Developer integrations](/en/integrations) | cc-switch, Codex, and Claude Code setup |
-| Call models from your application | [Create an API key](/en/create-api-key) | Separate project keys and usage limits |
+| Generate something on the web without writing code | [Try it in the web app](/en/web-quickstart) | Selecting an API Key, entering a prompt, viewing the result |
+| Generate images, or edit an image with references | [Text to image](/en/text-to-image) | Image Studio steps, settings, and image API examples |
+| Generate videos | [Text to video](/en/text-to-video) | Models, creation modes, the pre-hold on cost, task status, and downloads |
+| Use models in coding tools | [Integration overview](/en/integrations) | Setup for cc-switch, Codex, and Claude Code |
+| Call models from your own program | [Create an API Key](/en/create-api-key) | Creating a Key, choosing a group, setting a quota and expiration |
 
-## Your first session
+For the full list, see the [feature overview](/en/features).
+
+## Get started
 
 <Steps>
   <Step title="Register and sign in">
-    Follow [account registration](/en/register) to set up your email and password, then sign in to the console.
+    Follow [Create an account](/en/register), then sign in to the console.
   </Step>
-  <Step title="Check services and balance">
-    Check the model and service group you need. To add balance, follow [account top-up](/en/recharge) using USDT or a balance redemption code. If you already have service entitlements, check their scope first.
+  <Step title="Check your balance">
+    Check **Balance** on the **Dashboard**. If it is too low, follow [Add funds](/en/recharge) to top up or redeem a code. The available payment methods are those currently shown on the top-up page.
   </Step>
-  <Step title="Create a key for your use case">
-    Open **API Keys** and choose a group that supports your intended capability. Use separate keys for different tools or projects.
+  <Step title="Create an API Key">
+    Click **API Keys** in the sidebar, then click **Create API Key** and choose a group that supports the feature you need. See [Create an API Key](/en/create-api-key) for the full steps.
   </Step>
-  <Step title="Make one small trial request">
-    Start with the [quick web trial](/en/web-quickstart) or a [tool integration guide](/en/integrations). Check the result and usage record before increasing usage.
+  <Step title="Make one small request">
+    Start with [Try it in the web app](/en/web-quickstart), or set up a tool by following the [integration overview](/en/integrations).
+  </Step>
+  <Step title="Check the result and the cost">
+    When the request finishes, open **Usage** to see its model, usage, and cost before you scale up.
   </Step>
 </Steps>
 
-## Find your way around the console
+## Console pages
 
-<Frame caption="aibal.ai console using a regular demo account with no real request history">
-  <img src="/images/dashboard-en.png" alt="Dashboard with API keys, image generation, video generation, top-up, and redemption links" />
+<Frame caption="The aibal.ai Dashboard (demo account with no requests yet)">
+  <img src="/images/dashboard-en.png" alt="Dashboard cards for Balance, API Keys, Today Requests, and Today Cost, with the sidebar items API Keys, Image Studio, Text to Video, Usage, My Subscriptions, Recharge / Subscription, My Orders, Redeem, Affiliate Rebates, and Profile" />
 </Frame>
 
-| Page | Purpose |
+| Sidebar item | What it is for |
 | --- | --- |
-| **Dashboard** | View balance, request counts, tokens, and cost summaries |
-| **API Keys** | Create, copy, and manage keys for your clients |
-| **Image Generation / Video Generation** | Submit creative tasks in your browser |
-| **Usage** | Review models, usage, and costs using the available filters |
-| **Top-up/Subscription / My Orders** | View currently available purchase methods and order status |
-| **Redeem / My Subscriptions** | Redeem an existing code and check the resulting entitlements |
+| **Dashboard** | View your balance, number of API Keys, request counts, token usage, and cost summary |
+| **API Keys** | Create, enable, disable, and delete API Keys, and view setup details for each tool |
+| **Image Studio** | Generate images from a prompt and reference images |
+| **Text to Video** | Open the **Video Studio** page to submit video tasks and view the generation history |
+| **Usage** | Filter request records by time, API Key, model, and more to check usage and cost |
+| **Recharge / Subscription** | Top up your balance or buy a subscription |
+| **My Orders** | Check the status of top-up and subscription orders |
+| **Redeem** | Enter a redeem code |
+| **My Subscriptions** | View your subscription plans and their usage |
+| **Affiliate Rebates** | View your affiliate code and invite link, and transfer rebates to your balance |
+| **Profile** | Manage your account details, password, and two-factor authentication |
 
-## Understand the key terms
+The site's current configuration determines which items appear in the sidebar. For example, **Recharge / Subscription** may appear as **Recharge** or **Subscription**. Go by the menu you see after signing in.
 
-- **Account**: signs you in to the website and manages your services.
-- **API key**: authenticates client or script requests; it is not your login password.
-- **Service group**: defines the services and rules available to a key. Keys in the same account may support different models.
-- **Balance and entitlements**: determine the resources available to you. A key can also have its own quota, expiry, and rate limits.
-- **Model**: the capability requested by your client. Copy its exact name from the console or the group's integration instructions.
+**Docs** at the top of the page opens this documentation. If **Model Plaza** appears at the top, you can use it to browse available models and prices by group.
+
+## Key terms
+
+- **Account**: what you sign in to the console with. Your balance, API Keys, and orders belong to the account.
+- **API Key**: the credential a client or script uses to call models. It is not your sign-in password.
+- **Group**: chosen when you create an API Key. The group determines which models the Key can call, and Keys in the same account can belong to different groups.
+- **Balance**: charged according to usage. Each API Key can also have its own **Quota Limit**, **Rate Limit**, and **Expiration**.
+- **Model**: the model name in your request. Copy it from the console or the relevant guide instead of typing it from memory.
 
 ## Common questions
 
-### Do I need to install anything first?
+### Do I need to install anything first
 
-Browser image and video generation only require a browser. Install Codex, Claude Code, or cc-switch when following their respective guides.
+Image Studio and Video Studio need only a browser. Install Codex, Claude Code, or cc-switch when you follow their guides.
 
-### Is this a model provider's official website?
+### Is aibal.ai a model provider's official website
 
-aibal.ai provides its own AI service access point. Its accounts, balance, and API keys are separate from official OpenAI or Anthropic accounts and subscriptions; they do not add entitlements to those accounts.
+No. Your aibal.ai account, balance, and API Keys work only on aibal.ai. They are separate from official accounts and subscriptions with providers such as OpenAI and Anthropic.
 
-### Where should I start?
+### Where should I start
 
-If you do not have an account, [register first](/en/register). If you already have a usable balance and key, open the [quick web trial](/en/web-quickstart).
+If you do not have an account yet, [create an account](/en/register). If you already have a balance and an API Key, go straight to [Try it in the web app](/en/web-quickstart).

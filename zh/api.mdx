@@ -1,24 +1,114 @@
 ---
-title: "API 接入指南入口"
-description: "选择文本工具、图片或视频接口，查看对应示例与错误处理"
+title: "API 接入指南"
+description: "查看接口地址和鉴权方式，验证 API 密钥，并进入文本、图片和视频接口的教程"
 ---
 
-不同客户端和媒体模型使用的协议与路径不同。请打开对应的新指南，使用与你的 Key 分组匹配的地址、模型和请求格式。
+你可以用 API 密钥从自己的程序调用 aibal.ai。本页说明接口地址和鉴权方式，带你发出第一条请求，并指向各类接口的完整教程。
 
-## 选择你的接入方式
+## 操作前准备
 
-<Card title="接入概览" href="/zh/integrations">
-  核对基础地址、鉴权、模型 ID，并进入 Codex 或 Claude Code 教程。
-</Card>
+- [创建 API 密钥](/zh/create-api-key)，确认密钥已启用，所属分组支持你要调用的模型。
+- 确认账户余额和密钥额度足够，必要时先[充值](/zh/recharge)。
+- 在本机安装 `curl`。
 
-<Card title="图片 API" href="/zh/text-to-image">
-  查看图片生成、编辑及 Base64 或 URL 结果保存示例。
-</Card>
+在终端中把密钥保存为环境变量 `AIBAL_API_KEY`。把 `YOUR_API_KEY` 替换为你的完整 API 密钥：
 
-<Card title="视频 API" href="/zh/text-to-video">
-  查看 Seedance 任务创建、状态查询及视频下载示例。
-</Card>
+```bash
+export AIBAL_API_KEY="YOUR_API_KEY"
+```
+
+本页后面的命令都从这个环境变量读取密钥。
+
+## 鉴权方式
+
+每个请求都要在请求头中携带 API 密钥。下面三种写法任选一种：
+
+| 请求头 | 值 | 常见使用方 |
+| --- | --- | --- |
+| `Authorization` | `Bearer YOUR_API_KEY` | `curl` 和 OpenAI 兼容客户端 |
+| `x-api-key` | `YOUR_API_KEY` | Anthropic 兼容客户端 |
+| `x-goog-api-key` | `YOUR_API_KEY` | Gemini 兼容客户端 |
+
+不要把密钥放在 URL 查询参数里。`/v1` 接口收到 `key` 或 `api_key` 查询参数时会返回 `400`。
+
+## 接口地址
+
+所有接口的基础地址是 `https://aibal.ai`。
+
+| 用途 | 方法和路径 | 教程 |
+| --- | --- | --- |
+| 查看当前密钥可用的模型 | `GET /v1/models` | [验证密钥](#验证密钥) |
+| 文本对话（OpenAI Chat Completions 格式） | `POST /v1/chat/completions` | [发送第一条文本请求](#发送第一条文本请求) |
+| 文本对话（OpenAI Responses 格式） | `POST /v1/responses` | [Codex](/zh/codex) |
+| 文本对话（Anthropic Messages 格式） | `POST /v1/messages` | [Claude Code](/zh/claude-code) |
+| 文本对话（Gemini 原生格式） | `POST /v1beta/models/{model}:generateContent` | — |
+| 生成图片 | `POST /v1/images/generations` | [文生图](/zh/text-to-image) |
+| 用参考图编辑图片 | `POST /v1/images/edits` | [文生图](/zh/text-to-image) |
+| 创建视频任务 | `POST /api/v3/contents/generations/tasks` | [文生视频](/zh/text-to-video) |
+| 查询视频任务 | `GET /api/v3/contents/generations/tasks/{task_id}` | [文生视频](/zh/text-to-video) |
+
+一个密钥能调用哪些接口和模型，取决于它所属的分组。可用模型、价格和额度以控制台当前展示为准。
 
 <Note>
-先创建并启用 API Key，再确认目标模型权限和额度。密钥放在环境变量或可信的密钥管理器中；不要嵌入公开网页代码，也不要将一个接口的路径直接套用到另一个接口。
+视频接口的地址前缀是 `/api/v3/contents/generations`，不带 `/v1`。不要把一类接口的路径套用到另一类接口上。
 </Note>
+
+## 验证密钥
+
+发送下面的请求，查看当前密钥可用的模型：
+
+```bash
+curl --fail-with-body https://aibal.ai/v1/models \
+  -H "Authorization: Bearer $AIBAL_API_KEY"
+```
+
+响应的 `data` 数组列出模型，每一项的 `id` 就是请求中要填写的模型 ID。这个请求只读取模型列表，不调用模型。
+
+## 发送第一条文本请求
+
+把 `YOUR_MODEL_ID` 替换为上一步返回的某个模型 ID，然后执行。这个请求会实际调用模型，可能产生费用。
+
+```bash
+curl --fail-with-body https://aibal.ai/v1/chat/completions \
+  -H "Authorization: Bearer $AIBAL_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "YOUR_MODEL_ID",
+    "messages": [
+      {"role": "user", "content": "Reply with: connected"}
+    ]
+  }'
+```
+
+模型的回答在响应的 `choices[0].message.content` 中。请求成功后，打开[使用记录](https://aibal.ai/usage)，核对这次调用的时间、密钥和模型。
+
+## 图片和视频接口
+
+<Card title="图片接口" href="/zh/text-to-image">
+  用 `/v1/images/generations` 生成图片，用 `/v1/images/edits` 按参考图编辑图片。教程示例使用模型 `gpt-image-2.6-sunburst`，并说明如何保存 `b64_json` 或 `url` 形式的结果。
+</Card>
+
+<Card title="视频接口" href="/zh/text-to-video">
+  用 `/api/v3/contents/generations` 下的接口创建、查询和取消视频任务。教程覆盖 `seedance-2.5`、`seedance-2`、`seedance-2-fast`、`seedance-2-mini` 和 `seedance-2-haiwai` 五款模型。
+</Card>
+
+<Card title="编程工具接入" href="/zh/integrations">
+  把 API 密钥接入 Claude Code、Codex 或 CC Switch。
+</Card>
+
+## 常见错误
+
+| HTTP 状态 | 错误码 | 处理方式 |
+| --- | --- | --- |
+| `400` | `api_key_in_query_deprecated` | 把密钥从 URL 查询参数移到请求头。 |
+| `401` | `API_KEY_REQUIRED` | 请求没有携带密钥。检查请求头名称，并确认环境变量在当前终端已设置。 |
+| `401` | `INVALID_API_KEY`、`API_KEY_DISABLED` | 检查密钥是否完整、是否已启用。 |
+| `403` | `API_KEY_EXPIRED` | 密钥已过期。更换密钥，或在控制台调整有效期。 |
+| `403` | `ACCESS_DENIED` | 当前 IP 不在这个密钥的 IP 限制允许范围内。 |
+| `403` | `INSUFFICIENT_BALANCE` | 余额不足。[充值](/zh/recharge)后重试。 |
+| `404` | `not_found_error` | 密钥所属分组不支持这个接口或模型。换用对应分组的密钥，并核对模型 ID。 |
+| `429` | `API_KEY_QUOTA_EXHAUSTED` | 密钥额度已用完。调整额度或更换密钥。 |
+
+<Warning>
+把 API 密钥保存在环境变量或可信的密钥管理工具中。不要把它写进公开网页代码、代码仓库、截图或聊天记录。密钥泄露后，立即在控制台停用并重新创建。
+</Warning>

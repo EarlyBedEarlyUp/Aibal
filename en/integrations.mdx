@@ -1,79 +1,99 @@
 ---
 title: "Integration overview"
-description: "Choose a client, prepare your key and model, and verify your first connection"
+description: "Choose how to connect, prepare an API key, make your first connection, and confirm the call worked"
 ---
 
-Use aibal.ai in your browser or connect its API services to a local coding tool. Choose your tool first, then follow its dedicated guide.
+You can connect your aibal.ai API key to a local coding tool, or call the API directly from your own program. This page helps you choose a method and covers the preparation every method needs.
 
 ## Choose how to connect
 
-| Your goal | Recommended guide | What you need |
+| Your goal | Guide | What you need |
 | --- | --- | --- |
-| Try image or video generation without installing software | [Web quick start](/en/web-quickstart) | Signed-in account, API Key and available balance |
-| Manage and switch coding tool providers in a graphical interface | [cc-switch](/en/cc-switch) | CC Switch, the target client and an API Key |
-| Code with Codex in a terminal | [Codex](/en/codex) | Codex CLI, a Responses-compatible model and an API Key |
-| Code with Claude Code in a terminal | [Claude Code](/en/claude-code) | Claude Code, an available Claude model and an API Key |
-| Generate images or videos from your own program | [Text to image](/en/text-to-image) / [Text to video](/en/text-to-video) | A runtime and access to the relevant service |
+| Generate an image or video in the browser, with nothing to install | [Try the web app](/en/web-quickstart) | A signed-in account, an API key, and available balance |
+| Code in the terminal with Claude Code | [Claude Code](/en/claude-code) | Claude Code and an API key |
+| Code in the terminal with Codex | [Codex](/en/codex) | Codex CLI and an API key |
+| Save and switch configurations for several coding tools in a desktop app | [CC Switch](/en/cc-switch) | CC Switch, the target coding tool, and an API key |
+| Call the text, image, or video API from your own program | [API guide](/en/api) | A runtime for your program and an API key |
 
 ## Before you start
 
 <Steps>
   <Step title="Prepare your account">
-    [Register an account](/en/register), sign in to [aibal.ai](https://aibal.ai/), and confirm that your account is available. Follow the [top-up guide](/en/recharge) when you need more balance.
+    [Register](/en/register) and sign in to [aibal.ai](https://aibal.ai/login). If your balance is low, follow [Add funds](/en/recharge).
   </Step>
-  <Step title="Create a key for your tool">
-    [Create an API Key](/en/create-api-key), using a separate name such as `codex-laptop` or `claude-work` for each tool. Check that it is active, has not expired, and belongs to a group that supports your model.
+  <Step title="Create an API key for each tool">
+    Follow [Create an API key](/en/create-api-key) to create a separate key for each tool, for example `claude-code-laptop` and `codex-laptop`. Choose a group that supports the model you want.
   </Step>
-  <Step title="Check the key's usage configuration">
-    Click **Use Key** in the key list and select your client and operating system. Prefer the addresses and model settings generated there: they can vary by group. Your account password is not an API Key.
+  <Step title="Open the Use Key dialog">
+    Click **API Keys** in the sidebar, then click **Use Key** in the key's row. The dialog generates a configuration for each client based on the key's group, with the address and your key already filled in.
+
+    If the dialog shows **Please assign a group first**, select a group for the key in the group column of the key list, then open the dialog again.
   </Step>
-  <Step title="Configure and verify">
-    Follow the guide for your tool, save the configuration, and start a new session. Send a short message, then check its model and cost in **Usage** before starting a larger task.
+  <Step title="Configure the tool">
+    Open the matching guide from the table above and save the generated configuration in the tool.
+  </Step>
+  <Step title="Send a test message">
+    Start a new session and send a short text message. Check the result as described in [Confirm the connection works](#confirm-the-connection-works) before you start real work.
   </Step>
 </Steps>
 
-<Note>
-Test messages are model requests and may incur charges. Available models, prices and limits are those currently shown in the console. Access to image generation on the web does not automatically grant a key access to every text or video model.
-</Note>
-
-<Frame caption="Preparing an API Key for a client: the empty creation form; no key has been created">
-  <img src="/images/create-api-key-en.png" alt="Empty aibal.ai API Key creation form" />
+<Frame caption="The Create API Key dialog: enter a name, then choose a provider and a group">
+  <img src="/images/create-api-key-en.png" alt="The aibal.ai Create API Key dialog with the Name, Provider, Group, Custom Key, IP Restriction, and Quota Limit fields; OpenAI is selected as the provider" />
 </Frame>
 
-## Addresses, keys and model IDs
+<Note>
+A test message also calls a model and may incur charges. Available models, prices, and quotas are those currently shown in the console. The models a key can call depend on its group: a key that can generate images cannot necessarily call text or video models.
+</Note>
 
-| Field | Value | Common mistake |
+## Address, key, and model values
+
+The configuration generated by the **Use Key** dialog already contains the correct address. If you enter values by hand, check them against this table:
+
+| Setting | Value | Common mistake |
 | --- | --- | --- |
-| Codex / OpenAI-compatible Base URL | `https://aibal.ai/v1` | Using the sign-in page URL or adding `/v1` twice |
-| Claude Code `ANTHROPIC_BASE_URL` | `https://aibal.ai` | Appending `/v1/messages`; the client builds the request path |
-| API Key | A key from your account with the required group access | Using a password, verification code or another provider's key |
-| Model | The full model ID supported by the key's configuration | Using a display name or copying another provider's model ID |
-| Protocol | `responses` for Codex; Anthropic-compatible settings for Claude Code | Changing the model name without checking API compatibility |
+| `ANTHROPIC_BASE_URL` for Claude Code | `https://aibal.ai` | Adding `/v1` or `/v1/messages`. Claude Code appends the request path itself. |
+| `base_url` for Codex | `https://aibal.ai/v1` | Using the website sign-in address, or writing `/v1` twice. |
+| Base URL for direct API calls | `https://aibal.ai` | Reusing the path of one API for another. See the [API guide](/en/api) for paths. |
+| API key | The full key you created on the **API Keys** page | Using your sign-in password, a verification code, or a key from another platform. |
+| Model | A full model ID available to the key | Using a display name, or copying a model name from another platform. |
 
-These are the common endpoints. If **Use Key** provides a group-specific address with an additional path, keep the full address and use that group's configuration.
+If the dialog generates an address with a different path for your group, use that full address as is. Do not add or remove path segments.
 
-## What a successful connection looks like
+## Confirm the connection works
 
-A normal answer in the client, together with a matching timestamp, key and model in console **Usage**, confirms that the request reached your aibal.ai account. Saving settings or starting the client alone does not verify a model call.
+A request went through your aibal.ai account only when both of these are true:
 
-## Common questions
+- The client returns an answer from the model.
+- When you click **Usage** in the sidebar, you see the call with the matching time, key, and model.
 
-### I get 401 or an invalid-key error
+A "configuration saved" message or a client that starts normally does not mean the model call succeeded.
 
-Copy the complete key again. Check for surrounding whitespace, whether the environment variable is active in this terminal, and whether the key was deleted or disabled. Never post the key in a public chat or support ticket.
+## Troubleshooting
 
-### The model is unavailable or access is denied
+### You get 401 or an invalid key error
 
-Check the key's group, the complete model ID and the client protocol. Use a model from that key's configuration. If the error continues, share the error text, time and client version with support.
+Copy the full key again and check for extra spaces before or after it. If you use an environment variable, make sure you set it in the same terminal that starts the tool. Then check on the **API Keys** page that the key has not been deleted or disabled.
 
-### I get 404, 429 or insufficient balance
+### The model is unavailable or permission is denied
 
-For `404`, check for a duplicate `/v1`. For `429`, check concurrency or rate limits and reduce request frequency. For balance or quota errors, check your account balance, subscription status and key limit, then follow the error message.
+Check that the model ID is complete and that the key's group supports the model. Look at the configuration the **Use Key** dialog generates for the group and use the model shown there.
 
-### What should I send to support?
+### You get 404
 
-Send the client name and version, time, model ID, a sanitized Base URL and error text. Hide keys, email addresses and account details in screenshots. Disable and replace any exposed key immediately.
+First check whether the address contains `/v1` twice. If the address is correct, `404` means the key's group does not support this endpoint or model. Use a key from the right group.
+
+### You get 429 or an insufficient balance error
+
+`429` means you hit a rate limit or the key's quota is used up. Send requests less often and check the key's quota on the **API Keys** page. If the balance is insufficient, [add funds](/en/recharge) and try again.
+
+### What to send to support
+
+Send the client name and version, the time of the problem, the model ID, and the full error text. Hide your key, email, and account details before you take a screenshot.
+
+<Warning>
+Never post your full API key in a group chat, a support ticket, or a public repository. If a key leaks, disable it on the **API Keys** page right away and create a new one.
+</Warning>
 
 ## Next steps
 
-Open the [cc-switch](/en/cc-switch), [Codex](/en/codex) or [Claude Code](/en/claude-code) guide. To try creative tools first, use the [web quick start](/en/web-quickstart).
+Open the [Claude Code](/en/claude-code), [Codex](/en/codex), or [CC Switch](/en/cc-switch) guide to finish the setup. To try creating content first, open [Try the web app](/en/web-quickstart).

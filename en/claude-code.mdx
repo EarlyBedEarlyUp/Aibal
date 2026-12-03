@@ -1,104 +1,149 @@
 ---
 title: "Claude Code"
-description: "Install Claude Code and connect its CLI with your aibal.ai key and gateway URL"
+description: "Install Claude Code, configure it with your aibal.ai API key, and send your first message"
 ---
 
-This guide covers Claude Code CLI. Configure the service address, API Key and an available Claude model, then verify your first terminal conversation.
+This page shows you how to connect the Claude Code command-line tool to aibal.ai: install the tool, set three environment variables, and have your first conversation in the terminal.
 
 ## Before you start
 
-- [Create an API Key](/en/create-api-key) in a group that supports Claude Code. Check available Claude models and your balance.
-- Prepare a project folder. An empty folder is enough for the first test.
-- Check the [official Claude Code system requirements](https://code.claude.com/docs/en/setup).
+- [Create an API key](/en/create-api-key) in a group that supports Claude Code. Available models, prices, and quotas are those currently shown in the console.
+- Check that your account balance and key quota are sufficient. [Add funds](/en/recharge) first if needed.
+- Check that your computer meets the [official Claude Code system requirements](https://code.claude.com/docs/en/setup).
+- Prepare a project folder. An empty folder is fine for the first test.
 
 ## Set up Claude Code
 
 <Steps>
   <Step title="Install Claude Code">
-    Run the official installer in a macOS, Linux or WSL terminal:
+    On macOS, Linux, or WSL, run this in a terminal:
 
     ```bash
     curl -fsSL https://claude.ai/install.sh | bash
     ```
 
-    Windows PowerShell:
+    In Windows PowerShell, run:
 
     ```powershell
     irm https://claude.ai/install.ps1 | iex
     ```
 
-    Run `claude --version` afterward. If the command is not found, reopen your terminal and check `PATH` as instructed by the installer.
+    When the installation finishes, run `claude --version`. Continue once you see a version number. If the command is not found, open a new terminal and try again.
   </Step>
-  <Step title="Check your key's configuration">
-    Sign in to [aibal.ai](https://aibal.ai/), open **Use Key** in the API Key list, and select Claude Code and your operating system. Confirm the address and a supported full Claude model ID. Replace `YOUR_AVAILABLE_CLAUDE_MODEL_ID` below.
+  <Step title="Open the Use Key dialog">
+    Sign in to [aibal.ai](https://aibal.ai/login) and click **API Keys** in the sidebar. Click **Use Key** in the row of the key you want to use, then select the **Claude Code** tab.
+
+    If the dialog has no **Claude Code** tab, the key's group does not offer a Claude Code configuration. Use a key from another group.
   </Step>
-  <Step title="Set the address, key and model">
-    In Bash or Zsh, run these commands and paste the key at the hidden-input prompt:
+  <Step title="Choose your terminal and copy the configuration">
+    Select **macOS / Linux**, **Windows CMD**, or **PowerShell** to match your terminal. Click **Copy** at the top right of the first code block.
+
+    The copied text contains your full key. Do not paste it into a chat or capture it in a screenshot.
+  </Step>
+  <Step title="Set the environment variables in your terminal">
+    Paste the copied text into your terminal and run it. It matches the example below, with `YOUR_API_KEY` already replaced by your key.
+
+    macOS / Linux:
 
     ```bash
     export ANTHROPIC_BASE_URL="https://aibal.ai"
-    export ANTHROPIC_AUTH_TOKEN="$(bash -c 'read -r -s -p "aibal.ai API Key: " key; printf "\n" >&2; printf "%s" "$key"')"
-    export ANTHROPIC_MODEL="YOUR_AVAILABLE_CLAUDE_MODEL_ID"
+    export ANTHROPIC_AUTH_TOKEN="YOUR_API_KEY"
+    export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
     ```
 
-    Windows PowerShell:
+    Windows CMD:
+
+    ```bat
+    set ANTHROPIC_BASE_URL=https://aibal.ai
+    set ANTHROPIC_AUTH_TOKEN=YOUR_API_KEY
+    set CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+    ```
+
+    PowerShell:
 
     ```powershell
-    $env:ANTHROPIC_BASE_URL = "https://aibal.ai"
-    $credential = Get-Credential -UserName "aibal" -Message "Paste your aibal.ai API Key in the password field"
-    $env:ANTHROPIC_AUTH_TOKEN = $credential.GetNetworkCredential().Password
-    Remove-Variable credential
-    $env:ANTHROPIC_MODEL = "YOUR_AVAILABLE_CLAUDE_MODEL_ID"
+    $env:ANTHROPIC_BASE_URL="https://aibal.ai"
+    $env:ANTHROPIC_AUTH_TOKEN="YOUR_API_KEY"
+    $env:CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
     ```
 
-    Do not append `/v1/messages` to this base address. If **Use Key** provides a group-specific path, use the complete base address it supplies.
+    If the address in the dialog differs from this example, use the one in the dialog. Do not add or remove path segments.
   </Step>
-  <Step title="Start and check your connection">
-    Enter your project folder in the same terminal and run `claude`. Complete the initial setup, then type `/status`. Check that **Anthropic base URL** points to aibal.ai and the credential source is `ANTHROPIC_AUTH_TOKEN`.
+  <Step title="Start Claude Code">
+    In the same terminal, go to your project folder, run `claude`, and complete the first-time setup.
+
+    Type `/status` in the interactive session. Check that **Anthropic base URL** points to aibal.ai and that the credential source is `ANTHROPIC_AUTH_TOKEN`.
   </Step>
   <Step title="Send your first message">
-    Send:
+    Enter:
 
     ```text
     Reply only "Connection successful". Do not read or edit files or run commands.
     ```
 
-    After receiving an answer, check the model, time and cost in aibal.ai **Usage**. Tests may incur charges; confirm your account and key limits before coding.
+    After you get an answer, click **Usage** in the aibal.ai sidebar and check the time, key, and model of this call. A test message may also incur charges.
   </Step>
 </Steps>
 
-## What the three variables do
+## Save the configuration permanently
 
-| Variable | Purpose |
-| --- | --- |
-| `ANTHROPIC_BASE_URL` | Gateway base address, commonly `https://aibal.ai` |
-| `ANTHROPIC_AUTH_TOKEN` | Your aibal.ai API Key, sent as a Bearer token |
-| `ANTHROPIC_MODEL` | Full Claude model ID available to the current group |
+The environment variables above apply only to the current terminal window. You have to set them again after you close it. To keep the configuration, write it to the Claude Code user settings file.
 
-These are temporary variables for your current terminal. Set them again in a new terminal. To save and switch configurations in a graphical interface, use [cc-switch](/en/cc-switch). Never put a real key in project settings that will be committed to Git.
+The second code block in the **Use Key** dialog is the content of this file. Click **Copy** and save it to this path:
 
-## Common questions
+- macOS / Linux: `~/.claude/settings.json`
+- Windows: `%USERPROFILE%\.claude\settings.json`
 
-### It still asks me to use my previous account
+```json
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://aibal.ai",
+    "ANTHROPIC_AUTH_TOKEN": "YOUR_API_KEY",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  }
+}
+```
 
-Check the address and credential source in `/status`. Setting only the address is not sufficient. Check for conflicting `ANTHROPIC_API_KEY`, `apiKeyHelper` or settings-file values, keep the intended credential source, and restart.
+If the file already exists, back it up, then merge the three entries into `env` and keep your other settings. This file contains your key. Do not commit it to a project repository.
 
-### The variables do not affect VS Code or the desktop app
+To save and switch between several configurations in a desktop app, use [CC Switch](/en/cc-switch).
 
-Terminal variables reach only child processes started from that terminal. This guide covers the CLI. The VS Code extension and desktop app have separate configuration entry points; follow the [official gateway connection guide](https://code.claude.com/docs/en/llm-gateway-connect) for those surfaces.
+## Environment variables
 
-### The main model works but another model or subtask fails
+| Variable | Purpose | Required |
+| --- | --- | --- |
+| `ANTHROPIC_BASE_URL` | The aibal.ai service address. Claude Code appends `/v1/messages` itself, so the value has no path. | Yes |
+| `ANTHROPIC_AUTH_TOKEN` | Your aibal.ai API key. | Yes |
+| `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` | When set to `1`, turns off Claude Code's non-essential network requests. | Included by the dialog |
+| `ANTHROPIC_MODEL` | The model ID Claude Code uses. The configuration generated by the dialog does not include it. | No |
 
-Models can require different group permissions. Do not assume default Sonnet, Opus or Haiku aliases are all available. Use the model IDs explicitly provided by the console; follow **Use Key** if model mapping is required.
+Set `ANTHROPIC_MODEL` only if the default model is not available in your group. Use a full model ID that your key can call.
 
-### I get 401, 404, 429 or a quota error
+## Troubleshooting
 
-Check the key, an extra `/v1` in the address, concurrency/rate limits, and account or key quota respectively. Avoid repeatedly retrying tasks that may incur charges. See [Integration overview](/en/integrations).
+### Claude Code still asks you to sign in to an official account
 
-## Key security and next steps
+Check the address and credential source in `/status`. If you set only the address and not `ANTHROPIC_AUTH_TOKEN`, Claude Code does not use aibal.ai. Also check whether an existing `ANTHROPIC_API_KEY`, `apiKeyHelper`, or another settings file conflicts with this configuration. Fix the conflict and restart.
 
-Never send real keys to the model or share screenshots of terminals or configuration files containing them. If exposed, disable the old key in the console, create a replacement, and update your settings.
+### The variables are set, but the VS Code extension or desktop app ignores them
 
-Once connected, give Claude Code a small, clear task such as explaining a file. Before allowing edits, make sure the project has a backup or version control.
+Environment variables set in a terminal reach only the programs started from that terminal. Write the configuration to `~/.claude/settings.json` as described in [Save the configuration permanently](#save-the-configuration-permanently), then restart the app. For settings specific to other clients, see the [official Claude Code gateway guide](https://code.claude.com/docs/en/llm-gateway-connect).
 
-References: [Official installation guide](https://code.claude.com/docs/en/setup), [official gateway connection guide](https://code.claude.com/docs/en/llm-gateway-connect).
+### The default model works, but switching models or subtasks fail
+
+Different models can require different group permissions. Set `ANTHROPIC_MODEL` to a model ID that your key can call. Do not assume every model alias is available.
+
+### You get 401, 404, 429, or an insufficient balance error
+
+For `401`, check that the key is complete and enabled. For `404`, check whether `ANTHROPIC_BASE_URL` contains an extra `/v1`. For `429` or insufficient balance, check the key's quota and your account balance. Do not keep retrying a task that incurs charges. For more help, see [Integration overview](/en/integrations#troubleshooting).
+
+<Warning>
+Never send your full API key to a model, and never share a screenshot of a terminal or configuration file that shows it. If a key leaks, disable it on the **API Keys** page, then create a new key and update your configuration.
+</Warning>
+
+## Next steps
+
+Once connected, give Claude Code a small, clearly scoped task, such as explaining one file. Before you let it change a project, make sure the project is backed up or under version control.
+
+References: [official Claude Code setup guide](https://code.claude.com/docs/en/setup), [official Claude Code gateway guide](https://code.claude.com/docs/en/llm-gateway-connect).

@@ -1,24 +1,57 @@
 ---
-title: "Key security and usage checks"
-description: "Protect your keys, top up correctly and review request charges"
+title: "Key security and cost checks"
+description: "Protect your API Keys, check request records and costs, and handle unexpected usage"
 ---
 
-Use recognizable API Key names for different tools, with quotas and expiration dates as needed. Current account pages determine prices and top-up conditions.
+This page explains how to protect your API Keys, how to check requests and costs, and what to do about unexpected usage. Prices and top-up conditions are those currently shown in the console.
+
+## Protect your API Keys
+
+- Create a separate API Key for each tool or project, and give it a name you can recognize.
+- Set a **Quota Limit**, **Expiration**, and **IP Restriction** as needed to limit what a single Key can spend.
+- Keep API Keys out of code repositories, shared scripts, screenshots, and chat messages.
+- Never give anyone your sign-in password or verification codes.
+
+## Check requests and costs
+
+<Steps>
+  <Step title="Open Usage">
+    Click **Usage** in the sidebar, or open [usage records](https://aibal.ai/usage) directly.
+  </Step>
+  <Step title="Filter the records">
+    Select a time range, then filter by **API Key** or **Model**. To find a video task, enter its task ID in **Task ID**.
+  </Step>
+  <Step title="Check usage and cost">
+    Compare the time, model, usage, and cost of each record with your own requests. Click **Export CSV** if you need to keep a copy.
+  </Step>
+</Steps>
+
+A network timeout does not mean that no task was created or that nothing was charged. If a result is unclear, check your usage records before you submit again.
+
+## Handle unexpected usage
+
+<Steps>
+  <Step title="Disable the API Key">
+    On the **API Keys** page, find the Key involved and click **Disable**. If you know the Key has leaked, delete it and create a new one.
+  </Step>
+  <Step title="Keep the details">
+    Note the time, model, and task ID of the unexpected requests, and save the error messages with sensitive details removed.
+  </Step>
+  <Step title="Contact support">
+    Get in touch using the options in [Contact us](/en/contact), and include the details you kept.
+  </Step>
+</Steps>
 
 ## Related guides
 
-<Card title="Create and manage API Keys" href="/en/create-api-key">
-  Learn about key creation, quota settings and common access issues.
+<Card title="Create an API Key" href="/en/create-api-key">
+  Create a Key, choose a group, and set a quota and expiration.
 </Card>
 
-<Card title="Top up your account" href="/en/recharge">
-  Follow the USDT or redemption-code workflow and verify the credited amount.
+<Card title="Add funds" href="/en/recharge">
+  Top up your balance or redeem a code, then confirm it was credited.
 </Card>
-
-## Check requests and charges
-
-Open console [usage records](https://aibal.ai/usage) and compare the time, model and Key with your requests. If usage looks unexpected, disable the relevant Key, keep request IDs, task IDs and redacted errors, and contact support. A network timeout does not prove that no task or charge was created; do not retry blindly.
 
 <Note>
-Keep passwords, verification codes, API Keys and full payment details private. Disable and replace an exposed Key. Redact logs and screenshots before sharing.
+Do not share passwords, verification codes, API Keys, or full payment details publicly. Remove sensitive details from logs and screenshots before you share them.
 </Note>

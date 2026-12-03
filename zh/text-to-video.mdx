@@ -1,42 +1,67 @@
 ---
 title: "文生视频（在线使用与 API）"
-description: "设置画面、时长与分辨率，提交视频任务并查询、下载结果"
+description: "选择模型和创作方式，提交视频任务并查询、下载结果"
 ---
 
-输入一段描述即可创建视频任务。视频采用异步生成：提交成功后还需要等待处理，任务完成后才能播放和下载。
+输入一段描述，或加上首帧、尾帧和参考素材，即可创建视频任务。视频采用异步生成：提交成功后还需要等待处理，任务完成后才能播放和下载。
 
 ## 操作前准备
 
-- 登录 [aibal.ai](https://aibal.ai/login)，准备已启用、所属分组支持视频的 [API Key](/zh/create-api-key)。
+- 登录 [aibal.ai](https://aibal.ai/login)，准备一个已启用、所属分组为 Seedance 视频余额分组的 [API Key](/zh/create-api-key)。
 - 确认账户余额和 Key 额度足够，必要时先[充值](/zh/recharge)。在线生成与 API 调用都会产生费用。
-- 先用较短时长体验，价格、可用服务和额度以控制台当前展示为准。
+- 先用较短时长和较低分辨率体验。可用模型、价格和额度以控制台当前展示为准。
+
+## 可用模型
+
+| 模型 | 时长 | 分辨率 | 输出格式 |
+| --- | --- | --- | --- |
+| `seedance-2.5`（Seedance 2.5） | 4–30 秒 | `480p`、`720p`、`1080p` | `mp4`、`mov` |
+| `seedance-2`（Seedance 2） | 4–15 秒 | `480p`、`720p`、`1080p`、`4k` | `mp4` |
+| `seedance-2-fast`（Seedance 2 Fast） | 4–15 秒 | `480p`、`720p` | `mp4` |
+| `seedance-2-mini`（Seedance 2 Mini） | 4–15 秒 | `480p`、`720p` | `mp4` |
+| `seedance-2-haiwai`（Seedance 2 Haiwai） | 4–15 秒 | `480p`、`720p`、`1080p`、`4k` | `mp4` |
+
+所有模型都支持四种创作方式、自动时长、音频、水印、随机种子和回调地址。你的 Key 实际可用的模型取决于所属分组，以页面 **模型** 下拉或[模型目录接口](#查看可用模型)返回为准。
 
 ## 在线生成视频
 
-<Frame caption="在线文生视频页面（当前未选择 API Key，也未提交生成任务）">
-  <img src="/images/text-to-video-zh.png" alt="视频页面的 API Key、时长、比例、分辨率与提示词设置，首帧图片暂未开放" />
+<Frame caption="视频创作页面（已选择 API Key，尚未提交生成任务）">
+  <img src="/images/text-to-video-zh.png" alt="视频创作页面：左侧是 API Key、模型、画面比例、分辨率和时长设置，右侧是创作方式、提示词、预计费用和生成记录" />
 </Frame>
 
 <Steps>
-  <Step title="打开在线文生视频">
-    登录后打开[在线文生视频](https://aibal.ai/video-studio)，在参数区域选择 **API Key**。当前页面使用固定模型 `seedance-2`。
-  </Step>
-  <Step title="选择基础参数">
-    首次体验可使用 **时长：4 秒**、**画面比例：1:1**、**分辨率：480p**。手机端若参数面板收起，点击 **视频参数** 展开。
-  </Step>
-  <Step title="填写提示词">
-    描述主体、动作、场景与镜头。例如：“一个蓝色立方体在干净的白色背景上缓慢旋转，柔和的摄影棚灯光，固定镜头，画面简洁，无文字。”
+  <Step title="打开视频创作页面">
+    登录后在侧栏点击 **视频生成**，或直接打开[视频创作](https://aibal.ai/video-studio)。在 **创作设置** 中选择 **API Key**。手机端若参数栏收起，点击 **创作设置** 展开。
 
-    当前 **首帧图片** 标为暂未开放，不需要上传图片。
+    如果页面提示 **暂无可用的 Seedance API Key**，点击 **前往 API Key 管理**，创建密钥并选择 Seedance 视频余额分组。
   </Step>
-  <Step title="提交并等待完成">
-    点击 **生成视频**。在 **视频结果** 查看状态，等待页面自动更新。提交后不要为同一个需求反复点击生成，也不要把排队或生成中当作失败。
+  <Step title="选择模型和基础参数">
+    在 **模型** 中选择模型，默认是 **Seedance 2.5**。首次体验可使用 **时长：4 秒**、**分辨率：480p**、**画面比例：16:9**。不需要声音时关闭 **生成音频**。
+  </Step>
+  <Step title="选择创作方式并填写内容">
+    在 **创作方式** 中选择一种：
+
+    - **文生视频**：只填写提示词。
+    - **首帧生视频**：添加一张 **首帧图片**，提示词可以留空。
+    - **首尾帧生视频**：添加 **首帧图片** 和 **尾帧图片**，提示词可以留空。
+    - **全能参考**：填写提示词，并添加 **参考图片**、**参考视频** 或 **参考音频**。
+
+    素材可以 **上传文件**，也可以 **添加链接**。上传后等待状态变为 **已就绪** 再提交；状态为 **未通过** 时请更换素材。
+
+    提示词请描述主体、动作、场景和风格。例如：“一个蓝色立方体在干净的白色背景上缓慢旋转，柔和的摄影棚灯光，固定镜头，画面简洁，无文字。”
+  </Step>
+  <Step title="确认费用并提交">
+    提交按钮旁会显示 **预计费用** 和 **预冻结金额**。确认后点击 **生成视频**。提交后不要为同一个需求反复点击，也不要把排队或生成中当作失败。
+
+    余额不足时页面会提示 **余额不足，充值或兑换后可提交订单**，点击 **前往充值或兑换** 处理后再提交。
   </Step>
   <Step title="播放并下载视频">
-    状态变为 **已完成** 后，在结果区域播放。点击 **下载视频** 保存；若浏览器打开播放页面，可使用播放器或浏览器的保存功能。也可以点击 **新窗口打开** 检查视频。
+    在 **生成记录** 中等待状态变为 **已完成**，页面会自动刷新。完成后可在卡片内播放，点击 **下载视频** 保存，或点击 **新窗口打开** 检查。
+
+    播放器下方会显示 **有效期至 …，请及时下载**。视频链接约 24 小时后失效，失效后无法播放或下载，请及时保存。
   </Step>
-  <Step title="查看历史任务">
-    在 **历史任务** 中选择任务，查看对应提示词、参数、状态和结果。已提交任务的状态以任务查询结果为准，关闭浏览器不会取消任务。
+  <Step title="管理生成记录">
+    在 **生成记录** 中可以 **搜索任务号或提示词**，并按 **任务状态** 筛选。每条记录支持 **复制任务号**、**复制提示词** 和 **复用参数**。关闭浏览器不会取消已提交的任务。
   </Step>
 </Steps>
 
@@ -44,20 +69,41 @@ description: "设置画面、时长与分辨率，提交视频任务并查询、
 
 | 字段 | 当前使用方式 |
 | --- | --- |
-| **模型** | 在线页面固定为 `seedance-2`。 |
-| **时长** | 4–15 秒，按整秒选择。 |
-| **画面比例** | `1:1` 适合方形画面，`16:9` 适合横屏，`9:16` 适合竖屏。 |
-| **分辨率** | `480p`、`720p`、`1080p`；较高规格可能增加费用和等待时间。 |
-| **提示词** | 必填；尽量用清晰的主体、动作和场景描述。 |
-| **首帧图片 / 音频** | 当前流程仅支持文字生成视频，不支持首帧输入或音频生成。 |
+| **API Key** | 只列出已启用且属于 Seedance 分组的 Key，显示为脱敏形式。切换 Key 后需要重新上传已上传的素材。 |
+| **模型** | 从下拉列表选择；可选项随所选 Key 变化。 |
+| **时长** | 按整秒选择，范围随模型变化；也可以开启 **自动时长**，由模型决定时长。 |
+| **分辨率** | 可选项随模型变化；较高规格会增加费用和等待时间。 |
+| **画面比例** | **自适应**、`16:9`、`4:3`、`1:1`、`3:4`、`9:16`、`21:9`。首帧和首尾帧模式下，输出画面比例随首帧图片。 |
+| **生成音频** | 默认开启。 |
+| **高级设置** | 默认折叠，包含 **输出格式**、**添加水印**、**随机种子** 和 **回调地址**。MOV 仅支持 Seedance 2.5。 |
+
+### 费用与预冻结
+
+提交时按预估上限冻结余额，这就是 **预冻结金额**。任务成功后按实际用量扣费并退回差额；任务失败或取消成功后，预冻结金额全额退回。开启 **自动时长** 时，按该模型的最长时长估算。实际金额以页面展示和[使用记录](https://aibal.ai/usage)为准。
+
+### 取消与删除
+
+- **取消任务**：只有仍在排队的任务才会显示这个按钮。取消成功后，预冻结金额全额退回余额。已开始生成的任务不能取消。
+- **删除**：只有已结束且费用已结清的记录才会显示这个按钮。删除只是把记录从历史中移除，计费记录保留，且不可恢复。
 
 ## 通过 API 创建视频
 
-使用 `curl`，并在本机安全设置 `AIBAL_API_KEY` 环境变量。以下请求会创建真实视频任务并可能产生费用。
+使用 `curl`，并在本机安全设置 `AIBAL_API_KEY` 环境变量。以下创建请求会产生真实视频任务和费用。
 
 <Note>
-本页 `seedance-2` 使用的地址是 `/api/v3/contents/generations/tasks`，不带 `/v1`。不要将其他视频模型的接口地址或请求体直接套用到这个接口。
+视频接口的地址前缀是 `/api/v3/contents/generations`，不带 `/v1`。Seedance 分组的 Key 只能使用这组地址。查询、取消任务和查询素材时，必须使用创建任务或上传素材时的同一个 API Key。
 </Note>
+
+在 [API Key](/zh/create-api-key) 页面点击 **使用密钥**，可以查看按所选模型和创作方式生成的调用示例。
+
+### 查看可用模型
+
+```bash
+curl --fail-with-body https://aibal.ai/api/v3/contents/generations/models \
+  -H "Authorization: Bearer $AIBAL_API_KEY"
+```
+
+响应的 `data` 列出当前 Key 可用的模型，以及每个模型的时长范围、分辨率、比例、创作方式和输出格式。
 
 ### 1. 创建任务
 
@@ -66,25 +112,134 @@ curl --fail-with-body https://aibal.ai/api/v3/contents/generations/tasks \
   -H "Authorization: Bearer $AIBAL_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "seedance-2",
-    "content": [{"text": "A blue cube rotates slowly on a clean white background, fixed camera"}],
+    "model": "seedance-2.5",
+    "content": [
+      {"type": "text", "text": "A blue cube rotates slowly on a clean white background, fixed camera"}
+    ],
     "duration": 4,
     "resolution": "480p",
-    "ratio": "1:1",
+    "ratio": "16:9",
     "generate_audio": false
   }' \
   -o video-task.json
 ```
 
-`content` 必须包含且只包含一项文字内容。示例中的参数与网页初次体验一致；`generate_audio` 使用 `false`。当前不要使用 `seedance-2-fast` 或 `adaptive` 比例。
+响应保存在当前目录的 `video-task.json`。保存其中的 `id`（形如 `seed_…`），它是后续查询的任务标识。请求成功只表示任务已创建，最终是否完成要看 `status`。
 
-响应保存在当前目录的 `video-task.json`。打开该文件，保存其中的 `id`，它是后续查询的任务标识。HTTP 请求成功只表示返回了任务信息，最终是否完成要看 `status`。
+#### 请求参数
 
-如果你的程序需要重试创建请求，可以添加 `Idempotency-Key` 请求头：每个新任务使用唯一值，同一任务的重试保持该值及请求内容不变。不要因为请求超时就换一个值盲目重新提交。
+| 参数 | 是否必填 | 说明 |
+| --- | --- | --- |
+| `model` | 是 | 模型名，见[可用模型](#可用模型)。 |
+| `content` | 是 | 提示词和素材，写法见下文。 |
+| `duration` | 否 | 时长（秒），默认 `5`。范围随模型变化；`-1` 表示自动时长。 |
+| `resolution` | 否 | 默认 `720p`。可选值随模型变化。 |
+| `ratio` | 否 | `adaptive`、`16:9`、`4:3`、`1:1`、`3:4`、`9:16`、`21:9`。文生视频默认 `16:9`，其他创作方式默认 `adaptive`。 |
+| `generate_audio` | 否 | 是否生成音频，默认 `true`。 |
+| `output_format` | 否 | 默认 `mp4`。`mov` 仅 `seedance-2.5` 支持。 |
+| `watermark` | 否 | 是否添加水印，默认 `false`。 |
+| `seed` | 否 | 随机种子，范围 `-1` 到 `4294967295`。 |
+| `callback_url` | 否 | 回调地址，必须是公网 HTTPS 地址，最长 1024 个字符。 |
 
-### 2. 查询任务
+以下参数当前不支持，带上会返回 `400`：`return_last_frame`、`tools`、`web_search`、`draft`，以及非默认的 `service_tier` 和 `execution_expires_after`。
 
-将下面的占位内容替换成刚才响应中的 `id`，使用原 API Key 查询：
+#### `content` 的写法
+
+创作方式由 `content` 中的素材决定，不需要单独指定。
+
+| 创作方式 | `content` 内容 |
+| --- | --- |
+| 文生视频 | 只有文字。提示词必填。 |
+| 首帧生视频 | 一张 `role` 为 `first_frame` 的图片。提示词可选。 |
+| 首尾帧生视频 | 一张 `first_frame` 图片和一张 `last_frame` 图片。提示词可选。 |
+| 全能参考 | 文字加参考素材。提示词必填。 |
+
+首帧生视频示例：
+
+```json
+{
+  "model": "seedance-2.5",
+  "content": [
+    {"type": "text", "text": "The camera slowly pushes in"},
+    {"type": "image_url", "image_url": {"url": "https://example.com/first.png"}, "role": "first_frame"}
+  ],
+  "duration": 5
+}
+```
+
+全能参考示例：
+
+```json
+{
+  "model": "seedance-2.5",
+  "content": [
+    {"type": "text", "text": "The character walks through the street in the reference style"},
+    {"type": "image_url", "image_url": {"url": "https://example.com/character.png"}, "role": "reference_image"},
+    {"type": "video_url", "video_url": {"url": "https://example.com/motion.mp4"}, "role": "reference_video"},
+    {"type": "audio_url", "audio_url": {"url": "https://example.com/voice.mp3"}, "role": "reference_audio"}
+  ]
+}
+```
+
+- 全能参考最多使用 9 张参考图片、3 段参考视频和 3 段参考音频，合计不超过 15 个。参考音频必须搭配至少一张图片或一段视频。
+- 首帧、尾帧不能和参考素材混用。
+- 首帧和首尾帧模式下，输出画面比例随首帧图片。
+- 素材地址必须是公网 `https://` 链接，或上传素材后返回的 `url`。
+
+#### 避免重复提交
+
+如果你的程序需要重试创建请求，可以添加 `Idempotency-Key` 请求头，最长 255 个字符。每个新任务使用唯一值，同一任务的重试保持该值及请求内容不变，这样会返回已有任务，不会重复扣费。同一个值搭配不同的请求内容会返回 `409`。不要因为请求超时就换一个值盲目重新提交。
+
+### 2. 上传参考素材（可选）
+
+没有公网链接的素材可以先上传。上传素材的 Key 必须和后续创建任务的 Key 相同。
+
+```bash
+curl --fail-with-body https://aibal.ai/api/v3/contents/generations/reference-media \
+  -H "Authorization: Bearer $AIBAL_API_KEY" \
+  -F "file=@./first.png" \
+  -F "model=seedance-2.5" \
+  -o video-asset.json
+```
+
+| 类型 | 格式 | 单个文件上限 |
+| --- | --- | --- |
+| 图片 | `jpg`、`jpeg`、`png`、`webp`、`bmp`、`tif`、`tiff`、`gif` | 30 MB |
+| 视频 | `mp4`、`mov` | 50 MB |
+| 音频 | `wav`、`mp3` | 15 MB |
+
+响应中的 `status` 表示审核状态：`processing` 为审核中，`active` 为已就绪，`failed` 为未通过。状态为 `processing` 时，用响应中的 `asset_key` 查询，直到变为 `active`：
+
+```bash
+AIBAL_ASSET_KEY="REPLACE_WITH_ASSET_KEY"
+curl --fail-with-body \
+  "https://aibal.ai/api/v3/contents/generations/reference-media/$AIBAL_ASSET_KEY" \
+  -H "Authorization: Bearer $AIBAL_API_KEY"
+```
+
+素材就绪后，把响应中的 `url` 填入 `content` 对应项的 `url`。每个上传的素材只能用于一个任务，请在上传后尽快使用。
+
+### 3. 查询报价（可选）
+
+报价接口的请求体与创建任务相同，不会创建任务，也不产生费用。
+
+```bash
+curl --fail-with-body https://aibal.ai/api/v3/contents/generations/quote \
+  -H "Authorization: Bearer $AIBAL_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "seedance-2.5",
+    "content": [{"type": "text", "text": "A blue cube rotates slowly"}],
+    "duration": 4,
+    "resolution": "480p"
+  }'
+```
+
+响应中的 `estimated_amount_usd` 是预计费用，`hold_amount_usd` 是创建任务时的预冻结金额。
+
+### 4. 查询任务
+
+将下面的占位内容替换成创建任务响应中的 `id`，使用原 API Key 查询：
 
 ```bash
 AIBAL_VIDEO_TASK_ID="REPLACE_WITH_TASK_ID"
@@ -101,9 +256,33 @@ curl --fail-with-body \
 | `accepted`、`submitting`、`submitted`、`queued`、`running` | 任务仍在处理中，继续查询。 |
 | `succeeded` | 生成完成，读取 `content.video_url`。 |
 | `failed`、`expired` | 停止轮询，查看 `error.code` 和 `error.message`。 |
+| `cancelled` | 任务已取消，预冻结金额已退回。 |
 | `unknown_submission` | 提交结果不确定；停止自动重试，核对任务和使用记录，必要时联系支持。 |
 
-### 3. 保存结果
+响应中还包含这些常用字段：
+
+| 字段 | 说明 |
+| --- | --- |
+| `cancellable` | 为 `true` 时可以取消任务。 |
+| `billing_status` | 费用状态：`held` 预冻结、`settling` 结算中、`captured` 已扣费、`released` 已退回、`reserve_failed` 冻结失败。 |
+| `estimated_amount_usd`、`hold_amount_usd`、`actual_amount_usd` | 预计费用、预冻结金额和实际扣费。 |
+| `content.video_url_expires_at` | 视频链接的失效时间。 |
+| `content.video_url_expired` | 为 `true` 时视频链接已失效。 |
+| `usage` | 任务完成后的用量。 |
+
+### 5. 取消任务（可选）
+
+只有查询结果中 `cancellable` 为 `true` 的任务可以取消，也就是仍在排队、尚未开始生成的任务。
+
+```bash
+curl --fail-with-body -X DELETE \
+  "https://aibal.ai/api/v3/contents/generations/tasks/$AIBAL_VIDEO_TASK_ID" \
+  -H "Authorization: Bearer $AIBAL_API_KEY"
+```
+
+取消成功后 `status` 变为 `cancelled`，预冻结金额全额退回。任务已开始生成时返回 `409`，请继续查询直到任务结束。
+
+### 6. 保存结果
 
 成功响应会提供 `content.video_url`。打开该地址查看，或将其填入下方命令：
 
@@ -112,28 +291,47 @@ AIBAL_VIDEO_URL="REPLACE_WITH_CONTENT_VIDEO_URL"
 curl --fail --location "$AIBAL_VIDEO_URL" --output generated-video.mp4
 ```
 
-结果下载请求不需要附带 aibal.ai 的 API Key。及时保存视频，不要将结果地址当作永久文件存储。
+结果下载请求不需要附带 aibal.ai 的 API Key。视频链接约 24 小时后失效，失效后无法重新获取，请及时保存。
+
+### 常见错误
+
+| HTTP 状态 | 错误码 | 处理方式 |
+| --- | --- | --- |
+| `400` | `invalid_request` | 检查模型、时长、分辨率、比例、输出格式和素材是否符合所选模型的要求。 |
+| `401` | `INVALID_API_KEY`、`API_KEY_DISABLED` | 检查 Key 是否正确、是否已启用。 |
+| `402`、`403` | `INSUFFICIENT_BALANCE` | 余额不足，[充值](/zh/recharge)后重试。 |
+| `403` | `SEEDANCE_GROUP_NOT_ALLOWED` | 当前 Key 不属于 Seedance 视频余额分组，请更换 Key。 |
+| `404` | `model_not_found` | 当前 Key 的分组不允许调用该模型。 |
+| `404` | `TASK_NOT_FOUND` | 任务号不正确，或查询使用的 Key 不是创建任务的 Key。 |
+| `409` | `IDEMPOTENCY_CONFLICT` | 同一个 `Idempotency-Key` 搭配了不同的请求内容。 |
+| `429` | `API_KEY_QUOTA_EXHAUSTED` | Key 额度已用完，调整额度或更换 Key。 |
+
+余额或 Key 额度用完后，已创建的任务仍可查询和取消。
 
 ## 常见问题
 
 ### 生成按钮不可点，或者没有可用 Key
 
-先选择已启用的 Key 并填写提示词。视频功能还需要 Key 所属分组允许调用；有余额或可以调用文字模型，不代表视频权限已经开通。
+先选择 Key，并按所选创作方式填写提示词、添加素材。素材状态需要是 **已就绪**，余额需要不低于 **预冻结金额**。视频功能还需要 Key 属于 Seedance 视频余额分组；有余额或可以调用文字模型，不代表视频权限已经开通。
 
 ### 提交后可以取消吗
 
-当前视频任务不支持取消。关闭页面、刷新或中断本地请求都不等于取消已提交任务。请提交前检查提示词和规格。
+只有仍在排队的任务可以取消，页面上会显示 **取消任务**。任务开始生成后不能取消。关闭页面、刷新或中断本地请求都不等于取消已提交的任务。
 
 ### 任务已完成但无法播放
 
-先点击 **新窗口打开**，再尝试下载。若仍不可用，保留任务 ID 和错误信息反馈；不要为了重新获得链接立即创建相同任务。
+如果卡片提示 **视频链接已失效**，说明已超过约 24 小时的保留时间，无法再播放或下载，订单与计费记录保留。链接未失效时，先点击 **新窗口打开**，再尝试下载。若仍不可用，保留任务号和错误信息反馈；不要为了重新获得链接立即创建相同任务。
+
+### 切换 Key 后素材提示需重新上传
+
+上传的素材绑定上传时使用的 Key。切换 Key 后，请移除原素材并重新上传。
 
 ### 余额不足、参数错误或状态未知怎么办
 
-余额不足时核对余额与 Key 额度；参数错误时检查模型、时长、比例和分辨率。遇到 `unknown_submission` 或网络超时时，先查看 **历史任务** 和[使用记录](https://aibal.ai/usage)，避免重复产生任务和费用。
+余额不足时核对余额与 Key 额度；参数错误时检查模型、时长、比例、分辨率和素材。遇到 `unknown_submission` 或网络超时时，先查看 **生成记录** 和[使用记录](https://aibal.ai/usage)，避免重复产生任务和费用。
 
 <Warning>
-不要公开完整 API Key、包含 Key 的调用示例或私人视频地址。向支持反馈时，只提供任务 ID、错误代码和已脱敏的说明。
+不要公开完整 API Key、包含 Key 的调用示例或私人视频地址。向支持反馈时，只提供任务号、错误代码和已脱敏的说明。
 </Warning>
 
 需要先体验图片生成，可以查看[文生图](/zh/text-to-image)；需要接入程序，继续阅读[接入概览](/zh/integrations)。

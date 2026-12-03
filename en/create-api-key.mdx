@@ -1,99 +1,132 @@
 ---
-title: "Create an API key"
-description: "Choose a group, set usage limits, and securely save a separate key for your client"
+title: "Create an API Key"
+description: "Choose a group, set a quota and expiration, then create and copy your API Key"
 ---
 
-An API key authenticates your client's requests to aibal.ai. Create a separate key for each tool or application so you can track usage, adjust limits, and disable access independently.
+An API Key is the credential you use to call aibal.ai. Generating images in the browser, generating videos in the browser, and calling the API all require one. Create a separate API Key for each tool or app so that you can track usage and disable access one by one.
 
 ## Before you start
 
-- [Create an account and sign in](/en/register).
-- Confirm that your account has access to the group you need, with sufficient balance or a valid subscription. [Add funds](/en/recharge) if needed.
-- Choose a clear purpose, such as `codex-work`, `claude-dev`, or `image-api`. The name helps you identify the key; it does not select a protocol or model.
+- You have [created an account and signed in](/en/register) to aibal.ai.
+- Your account has enough balance or an active subscription. [Add funds](/en/recharge) first if needed.
+- Decide what this API Key is for. The purpose determines which group to choose. See [Choosing a group](#choosing-a-group).
 
-<Frame caption="Create an API key: name, provider, group, and optional settings">
-  <img src="/images/create-api-key-en.png" alt="aibal.ai create key dialog showing name, provider, group, custom key, IP restrictions, and quota fields" />
+## Create the Key
+
+<Frame caption="Create API Key dialog (name and group not yet filled in)">
+  <img src="/images/create-api-key-en.png" alt="Create API Key dialog with Name, Provider, Group, Custom Key, IP Restriction, and Quota Limit fields and the Cancel and Create buttons" />
 </Frame>
 
-## Create a key
-
 <Steps>
-  <Step title="Open the API keys page">
-    Select **API keys** in the dashboard, or open the [keys page](https://aibal.ai/keys) directly. Click **Create key**.
+  <Step title="Open the API Keys page">
+    After signing in, click **API Keys** in the sidebar, or open the [API Keys page](https://aibal.ai/keys) directly. Click **Create API Key** in the top-right corner of the page.
   </Step>
-  <Step title="Enter a descriptive name">
-    Enter a recognizable name in **Name**. Use different names for different clients so you can find the right key later.
+  <Step title="Enter a name">
+    In **Name**, enter a name that tells you what the Key is for, such as `codex-work` or `image-web`.
   </Step>
-  <Step title="Choose a provider and group">
-    Select a **Provider**, then choose an available service **Group**. Read its description and billing multiplier to confirm that it supports your intended models and connection method.
+  <Step title="Choose a provider">
+    Under **Provider**, select **Anthropic**, **OpenAI**, **Chinese AI**, or **Other**. The hint below the options tells you which groups the selection includes.
 
-    You must select a group. Models are selected later in your client or request, not in this dialog. A provider may be unavailable if your account has no accessible groups for it.
+    A grayed-out provider cannot be selected. It means your account has no group for that provider.
   </Step>
-  <Step title="Set a quota, expiry, and optional restrictions">
-    For your first key, enter a suitable spending cap under **Quota limit** and enable **Key expiration**. Configure **IP restrictions** if requests should only come from a fixed server.
+  <Step title="Choose a group">
+    Select a group from the **Group** dropdown. Each option shows the group name, description, and billing rate.
 
-    Usually, leave **Custom key** disabled and let the system generate the key. See the field reference below for the other settings.
+    A group is required. If you submit without one, the page shows **Please select a group**.
   </Step>
-  <Step title="Create and copy the key">
-    Review your settings and click **Create**. After the success message, find the key by name in the list and click its copy button.
+  <Step title="Set a quota and expiration">
+    In **Quota Limit**, enter the most this API Key may spend, in USD. Enter `0` or leave it empty for no limit.
 
-    The list masks the displayed key, but the copy button copies its complete value. Save it in a password manager, your client's secure credential settings, or a local environment variable.
+    To limit how long the Key works, turn on **Expiration** and select **7 days**, **30 days**, **90 days**, or **Custom**.
+
+    **Custom Key**, **IP Restriction**, and **Rate Limit** are off by default, and you can leave them off the first time. See [Field reference](#field-reference) for how they work.
   </Step>
-  <Step title="View the connection settings">
-    Click **Use key** on that row to view client settings for the selected group. Enter the API address and key as required by your client; address formats can differ between clients.
+  <Step title="Create the Key">
+    Click **Create**. The page shows **API key created successfully**, and the new API Key appears in the list.
+  </Step>
+  <Step title="Copy the API Key">
+    Find the new API Key in the list and click the copy button to the right of the key. **Copied!** confirms that the full API Key is on your clipboard.
 
-    Once configured, make one small request and check **Usage records** and the key's usage. Actual requests may incur charges.
+    The list shows a masked value, which you cannot type out and use. Save the copied API Key in a password manager or a local environment variable.
+  </Step>
+  <Step title="See how to use the Key">
+    Click **Use Key** in the same row to open the **Use API Key** dialog. Its content depends on the group:
+
+    - OpenAI group: configuration for clients such as **Codex CLI**, with a choice of **Codex authentication mode**.
+    - Seedance group: request examples for the **Seedance Video API**, plus an **Open Video Studio** button.
+    - Other groups: configuration for the clients that the group supports.
+
+    Click **Copy** on a code block and follow the instructions in the dialog. The copied text contains your full API Key, so do not share it.
   </Step>
 </Steps>
 
-## Fields and limits
+## Choosing a group
 
-| Field | Purpose and recommendation |
+The group determines which models this API Key can call and the rate you are billed at. The table lists the choice for common purposes. Group names, available models, and rates are those currently shown in the **Group** dropdown.
+
+| Purpose | **Provider** | Group |
+| --- | --- | --- |
+| [Image Studio](/en/text-to-image), the image API, [Codex](/en/codex) | **OpenAI** | An OpenAI group that supports image generation |
+| [Video Studio](/en/text-to-video), the video API | **Other** | A Seedance video balance group |
+| [Claude Code](/en/claude-code) | **Anthropic** | An Anthropic group |
+| Other models | **Chinese AI** or **Other** | Follow the hint below the options and the group description |
+
+## Field reference
+
+| Field | Description |
 | --- | --- |
-| Name | Identifies the purpose; does not determine models or permissions |
-| Provider / Group | Filters and selects service groups; available groups, models, and multipliers are shown in the dashboard |
-| Custom key | Optional; at least 16 characters, using only letters, numbers, underscores, and hyphens. Prefer a system-generated key |
-| IP whitelist | With IP restrictions enabled, enter one IP address or CIDR per line; only listed source addresses are allowed |
-| IP blacklist | Enter one IP address or CIDR per line to block those source addresses |
-| Quota limit | Maximum total spending for this key in USD; 0 means no separate key quota |
-| Rate limits | Spending caps in USD for 5-hour, 1-day, and 7-day windows, not requests per second; 0 means no separate cap for that window |
-| Key expiration | Choose a preset duration or custom expiry; disabling this option leaves the key without an expiry date |
+| **Name** | For identification only. It does not affect models or permissions. |
+| **Provider** | Filters the groups. Shown only when you create a Key. |
+| **Group** | Required. Determines the available models and the billing rate. |
+| **Custom Key** | Optional. Turn it on to set the key value yourself: at least 16 characters, using only letters, numbers, underscores, and hyphens. When off, the system generates the key. |
+| **IP Restriction** | Optional. Turn it on to fill in **IP Whitelist** or **IP Blacklist**, one IP or CIDR per line. The whitelist lets only the listed addresses use this API Key. The blacklist blocks the listed addresses. |
+| **Quota Limit** | The most this API Key may spend, in USD. `0` means no limit. |
+| **Rate Limit** | Optional. Turn it on to fill in **5-Hour Limit (USD)**, **Daily Limit (USD)**, and **7-Day Limit (USD)**. These cap the amount spent in each period, not the number of requests. `0` means no limit. |
+| **Expiration** | Optional. Turn it on to select a number of days or set a custom **Expiration Date**. When off, the API Key never expires. |
 
 <Note>
-A key quota is not account balance. Setting a 10 USD cap does not add 10 USD to your account. Leaving a key unlimited does not make usage free or remove account, subscription, or group limits. All applicable limits still apply.
+**Quota Limit** is not your account balance. A quota of 10 USD does not add 10 USD to your account, and leaving the quota unset does not make usage free. Each call must satisfy your account balance or subscription, the group, and the API Key limits at the same time.
 </Note>
 
-## Check and manage your key
+## Manage your API Keys
 
-- Confirm that its status is **Active**, with the intended group and expiry.
-- Check usage and quota in the list, and individual requests under **Usage records**.
-- Use **Edit key** to change settings. After switching groups, check that the client's model and protocol remain compatible.
-- Use **Disable** to pause access or **Delete key** when it is no longer needed. Deletion cannot be undone, and clients using that key will lose access.
+In the list on the [API Keys page](https://aibal.ai/keys), each API Key has these actions on the right:
 
-Continue with [cc-switch](/en/cc-switch), [Codex](/en/codex), or [Claude Code](/en/claude-code), or [try it in your browser](/en/web-quickstart).
+- **Use Key**: view the client configuration or request examples for this API Key.
+- **Disable** / **Enable**: pause or resume use. Only an API Key with the status **Active** can make calls.
+- **Edit**: change the name, group, quota, and expiration. After you change the group, check the models your clients use again.
+- **Delete**: permanently delete the Key after you confirm. This cannot be undone, and clients using this API Key stop working immediately.
 
-## Troubleshooting
+The **Usage** column shows spending for today and the last 30 days. To see individual requests, open [Usage Records](https://aibal.ai/usage).
 
-### No groups are available
+Next, [try the web app](/en/web-quickstart), or connect [CC Switch](/en/cc-switch), [Codex](/en/codex), or [Claude Code](/en/claude-code).
 
-Select the intended provider and confirm that your account has access to a matching group or subscription. Do not choose an incompatible group just to continue. If no suitable option is available, contact support through the site.
+## Frequently asked questions
 
-### Can I copy the key again later?
+### A provider is grayed out, or there is no group to choose
 
-Yes. Use the copy button in the **API keys** list. The masked text displayed on the page is not a usable key. Do not paste the complete key into a chat or screenshot to inspect it.
+A grayed-out provider means your account has no matching group. If the **Group** dropdown shows **No groups available**, check another provider. If no provider has a group, [contact support](/en/contact).
 
-### Why do requests fail even though I have account balance?
+### Can I copy the API Key again later?
 
-Check whether the key is disabled, expired, out of quota, or at a window spending limit. Then check the group, model, API address, and IP restrictions. Account balance alone does not guarantee access to a particular group or subscription.
+Yes. Click the copy button to the right of the key in the **API Keys** list at any time to copy the full API Key.
 
-### Requests stopped after I enabled an IP whitelist
+### I cannot select this API Key in Image Studio or Video Studio
 
-Use the public outbound IP address of the requesting device or server, not its private local address, commonly beginning with `192.168` or `10`. A VPN, proxy, or mobile network may change the outbound IP. Confirm your network setup before configuring the whitelist.
+Image Studio lists only API Keys in an OpenAI group that supports image generation. Video Studio lists only API Keys in a Seedance video balance group. Click **Edit** to change the group, or create a new API Key in the right group.
 
-### What should I do if a key leaks?
+### My account has balance, but calls still fail
 
-Immediately disable or delete the old key, create a replacement, and update every client that used it. Review recent usage for unexpected charges. Renaming a key or deleting a screenshot does not revoke exposed credentials.
+Check the status in the list first. An API Key that is **Inactive**, **Quota Exhausted**, or **Expired** cannot make calls. If the status is **Active**, check that the group supports the model you are calling, and that you have not hit the **Rate Limit** or **IP Restriction**.
+
+### Calls fail after I turned on the IP whitelist
+
+**IP Whitelist** needs the public egress IP that your requests come from, not a private address starting with `192.168` or `10`. Your egress IP may change when you use a VPN, a proxy, or a mobile network.
+
+### What if my API Key is leaked?
+
+**Disable** or **Delete** the API Key right away, create a new one, and update every client. Then check [Usage Records](https://aibal.ai/usage) for unexpected spending.
 
 <Warning>
-Treat API keys like passwords. Keep them out of browser frontend code, public repositories, logs, screenshots, and group chats. Do not send a complete key to support. Server applications should read keys from secure configuration or environment variables.
+An API Key is as sensitive as a password. Keep it out of front-end code, public repositories, logs, screenshots, and chat messages, and never send a full API Key to support staff.
 </Warning>

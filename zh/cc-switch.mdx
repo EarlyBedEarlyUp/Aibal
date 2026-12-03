@@ -1,114 +1,178 @@
 ---
-title: "cc-switch"
-description: "通过 CC Switch 图形界面，为 Codex 或 Claude Code 添加和切换 aibal.ai 服务"
+title: "CC Switch"
+description: "把 aibal.ai 的 API 密钥导入 CC Switch，为 Codex 或 Claude Code 保存并切换配置"
 ---
 
-CC Switch 用来管理编程工具的服务配置。它不是模型服务本身，也不会替代 Codex 或 Claude Code 的安装。本教程分别配置两个工具，选你需要的一种即可。
+CC Switch 是一个桌面工具，用图形界面保存和切换编程工具的服务配置。它本身不提供模型，也不能代替安装 Codex 或 Claude Code。本页说明两种做法：从控制台一键导入，或在 CC Switch 中手动添加。
 
 ## 操作前准备
 
-- 已[创建 API Key](/zh/create-api-key)，为目标工具选择了正确的服务分组与可用模型。
-- 从 [CC Switch 官方 Releases](https://github.com/farion1231/cc-switch/releases)下载适合系统与芯片架构的安装包，按安装器提示完成安装。
-- 已安装 [Codex CLI](/zh/codex) 或 [Claude Code](/zh/claude-code)。
+- [创建 API 密钥](/zh/create-api-key)，并选择支持目标工具的分组。可用模型、价格和额度以控制台当前展示为准。
+- 从 [CC Switch 官方 Releases](https://github.com/farion1231/cc-switch/releases) 下载与你的系统和芯片架构匹配的安装包，并完成安装。
+- 安装 [Codex CLI](/zh/codex) 或 [Claude Code](/zh/claude-code)。
 
-首次启动时，先保留或导入已有配置，避免覆盖仍在使用的服务。按钮位置和名称可能随 CC Switch 版本变化。
+第一次启动 CC Switch 时，先保留或导入已有配置，避免覆盖还在使用的服务。CC Switch 的按钮位置和名称可能随版本变化，以你安装的版本为准。
 
-## 添加 aibal.ai 供应商
+## 从控制台一键导入
 
 <Steps>
-  <Step title="选择要配置的应用">
-    打开 CC Switch，在应用切换区选择 **Codex** 或 **Claude Code**。本教程使用应用专属供应商，让两个工具各自保存配置。
+  <Step title="打开 API 密钥页面">
+    登录 [aibal.ai](https://aibal.ai/login)，在侧栏点击 **API 密钥**。
   </Step>
-  <Step title="打开添加面板">
-    点击右上角 **+** / **添加供应商**，选择 **应用专属供应商**，再选择 **自定义**。名称填写 `aibal.ai - Codex` 或 `aibal.ai - Claude Code`，便于以后区分。
+  <Step title="点击导入到 CCS">
+    在要使用的密钥所在行点击 **导入到 CCS**。
+
+    如果这一行没有 **导入到 CCS** 按钮，请改用[手动添加供应商](#手动添加供应商)。
   </Step>
-  <Step title="填写对应客户端的配置">
-    按下方 **Codex 配置** 或 **Claude Code 配置**填写地址、密钥与模型。控制台 **使用密钥** 给出专用地址时，以该地址为准。两个客户端的基础地址写法不同，不要直接互相复制。
+  <Step title="选择客户端">
+    Antigravity 分组的密钥会弹出 **选择客户端**。选择 **Claude Code** 或 **Gemini CLI**。
+
+    其他分组的密钥没有这一步，控制台会按下表自动选择。
   </Step>
-  <Step title="保存并启用">
-    点击 **添加**保存。回到主界面找到该供应商，点击 **启用**。关闭旧客户端会话，再启动目标 CLI，确保新会话读取到这次配置。
+  <Step title="允许浏览器打开 CC Switch">
+    浏览器询问是否打开 CC Switch 时，选择允许。然后在 CC Switch 中按提示确认导入。
+
+    如果页面提示 **CC-Switch 未安装或协议处理程序未注册**，先安装 CC Switch，再重新点击 **导入到 CCS**。
   </Step>
-  <Step title="验证第一次调用">
-    给目标工具发送“只回复连接成功，不要读取或修改文件，不要执行命令”。收到回答后，在 aibal.ai **使用记录** 中核对本次密钥、模型与时间。保存成功不等于调用成功；验证消息也可能产生费用。
+  <Step title="启用供应商并验证">
+    在 CC Switch 中找到导入的供应商，点击 **启用**。然后按[验证第一次调用](#验证第一次调用)完成检查。
   </Step>
 </Steps>
 
-## Codex 配置
+导入的配置会进入 CC Switch 中对应的应用：
 
-选择 **Codex** 后，按当前版本的表单或配置编辑器填写：
-
-| 项目 | 内容 |
+| 密钥所属分组 | 导入到的应用 |
 | --- | --- |
-| 名称 | `aibal.ai - Codex` |
-| API Key | 当前分组的 aibal.ai API Key |
-| Base URL / 端点 | `https://aibal.ai/v1` |
-| 模型 | 控制台给出的完整可用文本模型 ID |
-| 协议 | `responses` |
+| OpenAI | Codex |
+| Gemini | Gemini CLI |
+| Antigravity | 你在 **选择客户端** 中选择的 Claude Code 或 Gemini CLI |
+| Grok | Grok Build |
+| 其他分组 | Claude Code |
 
-如果界面提供 **auth.json** 与 **config.toml** 编辑区，使用以下配套示例。把密钥和模型占位符替换为你的值，只在本机 CC Switch 中保存。
+<Warning>
+导入链接包含你的完整密钥。不要复制、转发这个链接，也不要在录屏或截图中展示它。
+</Warning>
+
+## 手动添加供应商
+
+<Steps>
+  <Step title="选择要配置的应用">
+    打开 CC Switch，在应用切换区选择 **Codex** 或 **Claude Code**。
+  </Step>
+  <Step title="打开添加面板">
+    点击右上角的 **+** 或 **添加供应商**，选择 **应用专属供应商**，再选择 **自定义**。
+  </Step>
+  <Step title="填写名称">
+    名称填写 `aibal.ai - Codex` 或 `aibal.ai - Claude Code`，方便以后区分。
+  </Step>
+  <Step title="填写配置">
+    按下方的 [Codex 配置](#codex-配置)或 [Claude Code 配置](#claude-code-配置)填写。两个工具的地址写法不同，不要互相照抄。
+  </Step>
+  <Step title="保存并启用">
+    点击 **添加** 保存。回到主界面找到这个供应商，点击 **启用**。
+  </Step>
+</Steps>
+
+### Codex 配置
+
+在 aibal.ai 的 **API 密钥** 页面点击 **使用密钥**，选择 **Codex CLI** 标签，并把 **Codex 认证模式** 切换为 **兼容模式**。弹窗会生成 `config.toml` 和 `auth.json` 两段内容。
+
+把这两段内容分别粘贴到 CC Switch 的 **config.toml** 和 **auth.json** 编辑区。内容与下面的示例相同，其中 `YOUR_API_KEY` 和 `YOUR_MODEL_ID` 已经换成你的密钥和模型 ID。
+
+`config.toml`：
+
+```toml
+model_provider = "OpenAI"
+model = "YOUR_MODEL_ID"
+review_model = "YOUR_MODEL_ID"
+web_search = "live"
+
+[sandbox_workspace_write]
+network_access = true
+
+[model_providers.OpenAI]
+name = "OpenAI"
+base_url = "https://aibal.ai/v1"
+model_catalog_url = "https://aibal.ai/v1/models"
+wire_api = "responses"
+requires_openai_auth = true
+
+[features]
+api_key_model_discovery = true
+goals = true
+```
 
 `auth.json`：
 
 ```json
 {
-  "OPENAI_API_KEY": "YOUR_AIBAL_API_KEY"
+  "OPENAI_API_KEY": "YOUR_API_KEY"
 }
 ```
 
-`config.toml`：
+如果你的 CC Switch 版本只提供表单，按下表填写：
 
-```toml
-model_provider = "aibal"
-model = "YOUR_AVAILABLE_MODEL_ID"
+| 表单项 | 填写内容 |
+| --- | --- |
+| 名称 | `aibal.ai - Codex` |
+| API Key | 你的 aibal.ai API 密钥 |
+| 端点 | `https://aibal.ai` |
+| 模型 | **使用密钥** 弹窗生成的 `model` 值 |
 
-[model_providers.aibal]
-name = "aibal.ai"
-base_url = "https://aibal.ai/v1"
-wire_api = "responses"
-requires_openai_auth = true
-supports_websockets = false
-```
+端点不带 `/v1`，一键导入使用的也是这个地址。
 
-这里采用 CC Switch 官方教程的 `auth.json` 密钥方式，因此 `requires_openai_auth = true`。不要同时添加 [Codex 手动教程](/zh/codex)中的 `env_key`；那是另一种鉴权配置。需要模型目录文件的分组，应同时完成控制台 **使用密钥** 中的目录设置。
+**兼容模式** 只对 OpenAI 分组的密钥显示。各字段的含义见 [Codex 的配置字段说明](/zh/codex#配置字段说明)。
 
-## Claude Code 配置
+### Claude Code 配置
 
-选择 **Claude Code**，名称填写 `aibal.ai - Claude Code`。在自定义配置编辑区填入：
+在 CC Switch 的配置编辑区填入下面的内容。把 `YOUR_API_KEY` 替换为你的 aibal.ai API 密钥：
 
 ```json
 {
   "env": {
     "ANTHROPIC_BASE_URL": "https://aibal.ai",
-    "ANTHROPIC_AUTH_TOKEN": "YOUR_AIBAL_API_KEY",
-    "ANTHROPIC_MODEL": "YOUR_AVAILABLE_CLAUDE_MODEL_ID"
+    "ANTHROPIC_AUTH_TOKEN": "YOUR_API_KEY",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
   }
 }
 ```
 
-替换两个占位符：密钥来自 aibal.ai，模型来自该密钥分组支持的 Claude 模型列表。这里的地址不带 `/v1`。启动 Claude Code 后输入 `/status`，确认网关地址和凭证来源。
+这三项与 **使用密钥** 弹窗 **Claude Code** 标签生成的配置一致。地址不带 `/v1`。各环境变量的含义见 [Claude Code 的环境变量说明](/zh/claude-code#环境变量说明)。
 
-## 日常切换与恢复
+## 验证第一次调用
 
-在对应应用下找到目标供应商并点击 **启用**，然后启动新会话。Codex 与 Claude Code 是两套配置，切换其中一个不会代表另一个已经切换。
+关闭目标工具已经打开的会话，重新启动它，然后发送：
 
-要恢复原服务，启用之前保留的供应商；要恢复官方账户登录，可使用 CC Switch 的 **官方登录** 预设，并按客户端官方流程登录。不要通过删除所有配置来尝试恢复。
+```text
+只回复“连接成功”，不要读取或修改文件，不要执行命令。
+```
+
+收到回答后，在 aibal.ai 侧栏点击 **使用记录**，核对这次调用的时间、密钥和模型。在 CC Switch 中保存成功不代表调用成功。测试消息也可能产生费用。
+
+## 切换和恢复
+
+要切换服务，在 CC Switch 中选择对应的应用，找到目标供应商并点击 **启用**，然后启动新会话。Codex 和 Claude Code 的配置各自独立，切换其中一个不会影响另一个。
+
+要恢复原来的服务，启用之前保留的供应商。要恢复官方账户登录，使用 CC Switch 的 **官方登录** 预设，再按客户端的官方流程登录。不要用删除全部配置的办法恢复。
 
 ## 常见问题
 
 ### 启用后仍然请求旧服务
 
-确认选对了应用、供应商已启用，并重新启动客户端。检查环境变量和 CC Switch 的公共配置是否覆盖当前供应商；后续尽量在 CC Switch 同一处维护配置。
+确认你选对了应用，供应商已经启用，并且重新启动了客户端。再检查系统环境变量或 CC Switch 的公共配置是否覆盖了当前供应商。以后只在 CC Switch 中维护配置。
 
 ### 模型列表为空或自动获取失败
 
-可用模型与密钥分组有关。重新核对 Key 和地址，也可以手工填入控制台 **使用密钥** 中提供的完整模型 ID，不要用其他服务的模型名称替代。
+可用模型取决于密钥所属的分组。先核对密钥和地址，再手动填入 **使用密钥** 弹窗生成的模型 ID。不要填其他服务的模型名称。
 
 ### 为什么 Codex 和 Claude Code 的地址不一样
 
-客户端拼接请求路径的方式不同：本教程 Codex 配置使用 `/v1` 基础地址，Claude Code 使用站点根地址。多加或少加一层路径都可能产生 `404`。
+两个工具拼接请求路径的方式不同。Claude Code 会在地址后面拼接 `/v1/messages`，所以 `ANTHROPIC_BASE_URL` 填 `https://aibal.ai`。Codex 只在 `base_url` 后面拼接 `/responses`，所以 `config.toml` 中的 `base_url` 填 `https://aibal.ai/v1`。写了两层 `/v1` 会返回 `404`。
 
-### 导出配置可以分享给别人吗
+### 导出的配置可以分享给别人吗
 
-供应商配置和备份可能包含真实 API Key。不要上传公开仓库、群聊或不可信同步空间。仅分享已经替换密钥的模板；泄露时立即停用旧密钥。
+不可以直接分享。供应商配置和备份里包含完整的 API 密钥。只分享已经把密钥换成占位符的模板，不要上传到公开仓库、群聊或不可信的同步空间。密钥泄露后，立即在 **API 密钥** 页面停用并重新创建。
 
-更多连接错误见[接入概览](/zh/integrations)。CC Switch 自身功能与最新界面请参阅[官方用户手册](https://github.com/farion1231/cc-switch/blob/main/docs/user-manual/zh/README.md)。
+## 下一步
+
+其他连接错误的处理方式见[接入概览](/zh/integrations#常见问题)。CC Switch 自身的功能和最新界面见 [CC Switch 官方用户手册](https://github.com/farion1231/cc-switch/blob/main/docs/user-manual/zh/README.md)。

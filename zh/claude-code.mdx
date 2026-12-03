@@ -1,104 +1,149 @@
 ---
 title: "Claude Code"
-description: "安装 Claude Code，通过 aibal.ai 的密钥与网关地址完成终端接入"
+description: "安装 Claude Code，用 aibal.ai 的 API 密钥完成配置并发出第一条消息"
 ---
 
-本页介绍 Claude Code CLI 的接入。你将配置服务地址、API Key 和可用 Claude 模型，在终端中完成第一次对话。
+本页带你把 Claude Code 命令行工具接入 aibal.ai：安装工具，设置三个环境变量，然后在终端中完成第一次对话。
 
 ## 操作前准备
 
-- 已[创建 API Key](/zh/create-api-key)，选择支持 Claude Code 的服务分组，确认当前可用 Claude 模型与余额。
-- 准备一个可供 Claude Code 使用的项目目录。第一次验证可使用空目录。
+- [创建 API 密钥](/zh/create-api-key)，并选择支持 Claude Code 的分组。可用模型、价格和额度以控制台当前展示为准。
+- 确认账户余额和密钥额度足够，必要时先[充值](/zh/recharge)。
 - 确认电脑满足 [Claude Code 官方系统要求](https://code.claude.com/docs/en/setup)。
+- 准备一个项目目录。第一次验证可以用空目录。
 
 ## 配置步骤
 
 <Steps>
   <Step title="安装 Claude Code">
-    macOS、Linux 或 WSL 在终端执行官方安装命令：
+    在 macOS、Linux 或 WSL 的终端中执行：
 
     ```bash
     curl -fsSL https://claude.ai/install.sh | bash
     ```
 
-    Windows PowerShell：
+    在 Windows PowerShell 中执行：
 
     ```powershell
     irm https://claude.ai/install.ps1 | iex
     ```
 
-    安装后执行 `claude --version`。若无法识别命令，重新打开终端，并按安装器提示检查 `PATH`。
+    安装完成后执行 `claude --version`。能看到版本号就可以继续。提示找不到命令时，重新打开终端再试。
   </Step>
-  <Step title="确认密钥对应的配置">
-    登录 [aibal.ai](https://aibal.ai/)，在 API 密钥列表打开 **使用密钥**。选择 Claude Code 和你的操作系统，确认地址与支持的完整 Claude 模型 ID。下面的 `YOUR_AVAILABLE_CLAUDE_MODEL_ID` 必须替换。
+  <Step title="打开使用密钥弹窗">
+    登录 [aibal.ai](https://aibal.ai/login)，在侧栏点击 **API 密钥**。在要使用的密钥所在行点击 **使用密钥**，然后选择 **Claude Code** 标签。
+
+    如果弹窗里没有 **Claude Code** 标签，说明这个密钥所属的分组不提供 Claude Code 配置。请换用其他分组的密钥。
   </Step>
-  <Step title="设置地址、密钥和模型">
-    在 Bash 或 Zsh 中执行，按提示隐藏输入 API Key：
+  <Step title="选择终端类型并复制配置">
+    根据你的终端选择 **macOS / Linux**、**Windows CMD** 或 **PowerShell**。点击第一个代码块右上角的 **复制**。
+
+    复制的内容包含你的完整密钥，不要粘贴到聊天或截图中。
+  </Step>
+  <Step title="在终端中设置环境变量">
+    把复制的内容粘贴到终端并执行。内容与下面的示例相同，其中 `YOUR_API_KEY` 已经换成你的密钥。
+
+    macOS / Linux：
 
     ```bash
     export ANTHROPIC_BASE_URL="https://aibal.ai"
-    export ANTHROPIC_AUTH_TOKEN="$(bash -c 'read -r -s -p "aibal.ai API Key: " key; printf "\n" >&2; printf "%s" "$key"')"
-    export ANTHROPIC_MODEL="YOUR_AVAILABLE_CLAUDE_MODEL_ID"
+    export ANTHROPIC_AUTH_TOKEN="YOUR_API_KEY"
+    export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
     ```
 
-    Windows PowerShell：
+    Windows CMD：
+
+    ```bat
+    set ANTHROPIC_BASE_URL=https://aibal.ai
+    set ANTHROPIC_AUTH_TOKEN=YOUR_API_KEY
+    set CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+    ```
+
+    PowerShell：
 
     ```powershell
-    $env:ANTHROPIC_BASE_URL = "https://aibal.ai"
-    $credential = Get-Credential -UserName "aibal" -Message "Paste your aibal.ai API Key in the password field"
-    $env:ANTHROPIC_AUTH_TOKEN = $credential.GetNetworkCredential().Password
-    Remove-Variable credential
-    $env:ANTHROPIC_MODEL = "YOUR_AVAILABLE_CLAUDE_MODEL_ID"
+    $env:ANTHROPIC_BASE_URL="https://aibal.ai"
+    $env:ANTHROPIC_AUTH_TOKEN="YOUR_API_KEY"
+    $env:CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
     ```
 
-    不要给此处的基础地址追加 `/v1/messages`。若 **使用密钥** 为当前分组提供专用路径，使用控制台给出的完整基础地址。
+    如果弹窗生成的地址与示例不同，以弹窗为准，不要自行增删路径。
   </Step>
-  <Step title="启动并检查当前连接">
-    在同一个终端进入项目目录，执行 `claude`。按提示完成初次设置，在交互界面输入 `/status`，核对 **Anthropic base URL** 指向 aibal.ai，凭证来源为 `ANTHROPIC_AUTH_TOKEN`。
+  <Step title="启动 Claude Code">
+    在同一个终端中进入项目目录，执行 `claude`，按提示完成初次设置。
+
+    在交互界面输入 `/status`，确认 **Anthropic base URL** 指向 aibal.ai，凭证来源是 `ANTHROPIC_AUTH_TOKEN`。
   </Step>
-  <Step title="发送第一次消息">
+  <Step title="发送第一条消息">
     输入：
 
     ```text
     只回复“连接成功”，不要读取或修改文件，不要执行命令。
     ```
 
-    收到回答后，在 aibal.ai 的 **使用记录** 中核对本次模型、时间与消耗。测试消息也可能计费；正式编码前先确认账户和密钥额度。
+    收到回答后，在 aibal.ai 侧栏点击 **使用记录**，核对这次调用的时间、密钥和模型。测试消息也可能产生费用。
   </Step>
 </Steps>
 
-## 三个环境变量分别做什么
+## 永久保存配置
 
-| 环境变量 | 作用 |
-| --- | --- |
-| `ANTHROPIC_BASE_URL` | 网关基础地址，常用值为 `https://aibal.ai` |
-| `ANTHROPIC_AUTH_TOKEN` | aibal.ai API Key，通过 Bearer 方式发送 |
-| `ANTHROPIC_MODEL` | 当前分组可用的完整 Claude 模型 ID |
+上面的环境变量只在当前终端窗口有效，关闭后需要重新设置。想长期生效，把配置写入 Claude Code 的用户级设置文件。
 
-本教程先使用当前终端的临时变量。以后每次打开新终端需要重新设置；希望通过界面保存并切换配置时，可使用 [cc-switch](/zh/cc-switch)。不要把真实密钥写入会提交到 Git 的项目配置。
+**使用密钥** 弹窗的第二个代码块就是这个文件的内容。点击 **复制**，保存到下面的路径：
+
+- macOS / Linux：`~/.claude/settings.json`
+- Windows：`%USERPROFILE%\.claude\settings.json`
+
+```json
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://aibal.ai",
+    "ANTHROPIC_AUTH_TOKEN": "YOUR_API_KEY",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  }
+}
+```
+
+文件已经存在时，先备份，再把 `env` 中的三项合并进去，保留其他设置。这个文件包含你的密钥，不要提交到项目仓库。
+
+想用图形界面保存并切换多套配置，可以使用 [CC Switch](/zh/cc-switch)。
+
+## 环境变量说明
+
+| 环境变量 | 作用 | 是否必填 |
+| --- | --- | --- |
+| `ANTHROPIC_BASE_URL` | aibal.ai 的服务地址。Claude Code 会自己在后面拼接 `/v1/messages`，所以这里不带路径。 | 是 |
+| `ANTHROPIC_AUTH_TOKEN` | 你的 aibal.ai API 密钥。 | 是 |
+| `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` | 设为 `1` 时，关闭 Claude Code 的非必要网络请求。 | 弹窗默认包含 |
+| `ANTHROPIC_MODEL` | 指定 Claude Code 使用的模型 ID。弹窗生成的配置不包含这一项。 | 否 |
+
+默认模型在你的分组中不可用时，再设置 `ANTHROPIC_MODEL`，值填当前密钥可用的完整模型 ID。
 
 ## 常见问题
 
-### 还是要求使用原来的账户登录
+### 启动后仍然要求登录官方账户
 
-先在 `/status` 中确认地址和凭证来源。只设置地址没有设置密钥，不能完成本教程的接入。检查已有 `ANTHROPIC_API_KEY`、`apiKeyHelper` 或设置文件是否造成冲突；保留本次需要的凭证来源后重新启动。
+在 `/status` 中查看地址和凭证来源。只设置了地址、没有设置 `ANTHROPIC_AUTH_TOKEN` 时，Claude Code 不会使用 aibal.ai。再检查系统里是否已有 `ANTHROPIC_API_KEY`、`apiKeyHelper` 或其他设置文件与本次配置冲突，处理后重新启动。
 
-### 已经设置变量，但 VS Code 或桌面应用不生效
+### 设置了环境变量，但 VS Code 扩展或桌面应用不生效
 
-终端变量仅传给该终端启动的子进程。本页是 CLI 教程，VS Code 扩展和桌面应用有各自配置入口；请按 [Claude Code 官方网关连接说明](https://code.claude.com/docs/en/llm-gateway-connect)配置对应客户端。
+终端里设置的环境变量只传给从这个终端启动的程序。按[永久保存配置](#永久保存配置)把配置写入 `~/.claude/settings.json`，再重新启动对应的应用。其他客户端的专用设置方式，见 [Claude Code 官方网关连接说明](https://code.claude.com/docs/en/llm-gateway-connect)。
 
 ### 默认模型能用，但切换模型或子任务失败
 
-不同模型可能需要不同分组权限。不要假设默认 Sonnet、Opus 或 Haiku 别名都可用，先使用控制台明确提供的模型 ID；涉及模型映射时以 **使用密钥** 提供的配置为准。
+不同模型可能需要不同的分组权限。用 `ANTHROPIC_MODEL` 指定一个当前密钥可用的模型 ID，不要假设所有模型别名都可用。
 
-### 返回 401、404、429 或额度错误
+### 返回 401、404、429 或提示余额不足
 
-分别检查密钥完整性、地址是否多了一层 `/v1`、并发/速率限制及账户或密钥额度。不要连续重试会产生费用的任务；更多处理见[接入概览](/zh/integrations)。
+`401` 检查密钥是否完整、是否已启用。`404` 检查 `ANTHROPIC_BASE_URL` 是否多写了 `/v1`。`429` 和余额不足检查密钥额度和账户余额。不要连续重试会产生费用的任务。更多处理方式见[接入概览](/zh/integrations#常见问题)。
 
-## 密钥安全与下一步
+<Warning>
+不要把完整的 API 密钥发给模型，也不要把包含密钥的终端或配置文件截图发给他人。密钥泄露后，先在 **API 密钥** 页面停用旧密钥，再创建新密钥并更新配置。
+</Warning>
 
-不要向模型发送真实密钥，也不要把包含密钥的终端或配置文件截图发给他人。发生泄露时，先在控制台停用旧密钥，再创建新密钥更新配置。
+## 下一步
 
-接入成功后可给 Claude Code 一个范围清楚的小任务，例如解释某个文件。让工具修改项目之前，先确认项目有备份或版本管理。
+接入成功后，先给 Claude Code 一个范围清楚的小任务，例如解释某个文件。让它修改项目之前，确认项目有备份或已纳入版本管理。
 
-参考：[官方安装说明](https://code.claude.com/docs/en/setup)、[官方网关连接说明](https://code.claude.com/docs/en/llm-gateway-connect)。
+参考：[Claude Code 官方安装说明](https://code.claude.com/docs/en/setup)、[Claude Code 官方网关连接说明](https://code.claude.com/docs/en/llm-gateway-connect)。

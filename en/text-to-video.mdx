@@ -1,63 +1,109 @@
 ---
 title: "Text to video (web and API)"
-description: "Choose video settings, submit a task, and retrieve and download the result"
+description: "Choose a model and creation mode, submit a video task, and retrieve and download the result"
 ---
 
-Describe a scene to create a video task. Generation is asynchronous: an accepted request still needs processing before the video can be played or downloaded.
+Enter a description, or add a first frame, a last frame, or reference media, to create a video task. Video generation is asynchronous: after you submit a task, you wait for processing, and you can play and download the video once the task is complete.
 
 ## Before you start
 
-- Sign in to [aibal.ai](https://aibal.ai/login) and prepare an active [API Key](/en/create-api-key) whose group supports video.
-- Check your account balance and Key quota; [top up](/en/recharge) if needed. Web and API generation both incur usage charges.
-- Start with a short duration. Current console pricing, service availability, and quotas apply.
+- Sign in to [aibal.ai](https://aibal.ai/login) and prepare an active [API Key](/en/create-api-key) whose group is a Seedance video balance group.
+- Check that your account balance and Key quota are sufficient, and [top up](/en/recharge) first if needed. Both web generation and API calls incur charges.
+- Start with a short duration and a low resolution. Available models, prices, and quotas are those currently shown in the console.
 
-## Generate video in the browser
+## Available models
 
-<Frame caption="Text to Video. No API Key is selected and no generation task has been submitted.">
-  <img src="/images/text-to-video-en.png" alt="Video studio with Key, duration, ratio, resolution, prompt, and unavailable first-frame input" />
+| Model | Duration | Resolution | Output format |
+| --- | --- | --- | --- |
+| `seedance-2.5` (Seedance 2.5) | 4–30 seconds | `480p`, `720p`, `1080p` | `mp4`, `mov` |
+| `seedance-2` (Seedance 2) | 4–15 seconds | `480p`, `720p`, `1080p`, `4k` | `mp4` |
+| `seedance-2-fast` (Seedance 2 Fast) | 4–15 seconds | `480p`, `720p` | `mp4` |
+| `seedance-2-mini` (Seedance 2 Mini) | 4–15 seconds | `480p`, `720p` | `mp4` |
+| `seedance-2-haiwai` (Seedance 2 Haiwai) | 4–15 seconds | `480p`, `720p`, `1080p`, `4k` | `mp4` |
+
+All models support the four creation modes, automatic duration, audio, watermark, random seed, and callback URL. The models your Key can actually use depend on its group. Check the **Model** list on the page or the response of the [model list endpoint](#list-available-models).
+
+## Generate a video on the web
+
+<Frame caption="Video Studio with an API key selected and no generation task submitted">
+  <img src="/images/text-to-video-en.png" alt="Video Studio: API key, Model, Aspect ratio, Resolution, and Duration settings on the left; creation mode, prompt, estimated cost, and generation history on the right" />
 </Frame>
 
 <Steps>
-  <Step title="Open Text to Video">
-    Open [Text to Video](https://aibal.ai/video-studio) and select an **API Key**. The page currently uses the fixed model `seedance-2`.
-  </Step>
-  <Step title="Choose basic settings">
-    For a first attempt, use **Duration: 4 s**, **Aspect Ratio: 1:1**, and **Resolution: 480p**. On mobile, tap **Video settings** if the panel is collapsed.
-  </Step>
-  <Step title="Write a prompt">
-    Describe the subject, movement, scene, and camera. For example: “A blue cube rotates slowly on a clean white background, soft studio lighting, fixed camera, simple composition, no text.”
+  <Step title="Open Video Studio">
+    After signing in, click **Text to Video** in the sidebar, or open [Video Studio](https://aibal.ai/video-studio) directly. Select an **API key** under **Creation settings**. On mobile, tap **Creation settings** to expand the panel if it is collapsed.
 
-    **First-frame image** is currently unavailable; no image upload is needed.
+    If the page shows **No active Seedance API key**, click **Manage API keys**, then create a key and choose a Seedance balance group.
   </Step>
-  <Step title="Submit and wait">
-    Click **Generate Video** and watch **Video Result** for automatic status updates. Do not submit the same request repeatedly or treat a queued or processing task as a failure.
+  <Step title="Choose a model and basic settings">
+    Choose a model under **Model**. The default is **Seedance 2.5**. For a first try, use **Duration: 4 seconds**, **Resolution: 480p**, and **Aspect ratio: 16:9**. Turn off **Generate audio** if you do not need sound.
   </Step>
-  <Step title="Play and download">
-    When the status becomes **Completed**, play the result. Click **Download Video** to save it. If your browser opens a playback page, use its player or save controls. You can also use **Open in new window**.
+  <Step title="Choose a creation mode and add content">
+    Choose one option under **Creation mode**:
+
+    - **Text to video**: enter a prompt only.
+    - **First frame**: add one **First-frame image**. The prompt is optional.
+    - **First and last frames**: add a **First-frame image** and a **Last-frame image**. The prompt is optional.
+    - **Reference media**: enter a prompt and add **Reference images**, **Reference videos**, or **Reference audio**.
+
+    You can **Upload file** or **Add URL**. After uploading, wait until the status is **Active** before you submit. If the status is **Failed**, use different media.
+
+    In the prompt, describe the subject, motion, scene, and style. For example: "A blue cube rotates slowly on a clean white background, soft studio lighting, fixed camera, minimal frame, no text."
   </Step>
-  <Step title="Review previous tasks">
-    Select a task under **History** to view its prompt, settings, status, and result. The queried task status is authoritative; closing your browser does not cancel it.
+  <Step title="Check the cost and submit">
+    **Estimated cost** and **Pre-hold amount** appear next to the submit button. Then click **Generate video**. Do not click repeatedly for the same request, and do not treat queued or generating tasks as failures.
+
+    If your balance is too low, the page shows **Insufficient balance. Top up or redeem a code to submit.** Click **Top up or redeem**, then submit again.
+  </Step>
+  <Step title="Play and download the video">
+    Wait under **Generation history** until the status changes to **Completed**. The page refreshes automatically. You can then play the video in the card, click **Download video** to save it, or click **Open in a new tab** to check it.
+
+    Below the player you see **Available until … Download it before then.** The video link expires after about 24 hours. After that you cannot play or download the video, so save it in time.
+  </Step>
+  <Step title="Manage generation history">
+    Under **Generation history** you can **Search task ID or prompt** and filter by **Task status**. Each record supports **Copy task ID**, **Copy prompt**, and **Reuse settings**. Closing the browser does not cancel a submitted task.
   </Step>
 </Steps>
 
-### Parameter reference
+### Settings
 
-| Field | Current behavior |
+| Field | How it works |
 | --- | --- |
-| **Model** | Fixed to `seedance-2` in the web studio. |
-| **Duration** | 4–15 seconds, in whole seconds. |
-| **Aspect Ratio** | `1:1` for square, `16:9` for landscape, `9:16` for portrait. |
-| **Resolution** | `480p`, `720p`, or `1080p`; higher specifications may cost more and take longer. |
-| **Prompt** | Required. Clearly describe the subject, motion, and scene. |
-| **First-frame image / audio** | This workflow supports text input only; first-frame input and audio generation are unavailable. |
+| **API key** | Lists only active Keys that belong to a Seedance group, shown in masked form. After you switch Keys, upload your media again. |
+| **Model** | Choose from the list. The options depend on the selected Key. |
+| **Duration** | Whole seconds; the range depends on the model. You can also turn on **Automatic duration** and let the model decide. |
+| **Resolution** | The options depend on the model. Higher settings increase cost and waiting time. |
+| **Aspect ratio** | **Adaptive**, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, `21:9`. In the first-frame modes, the output aspect ratio follows the first frame. |
+| **Generate audio** | On by default. |
+| **Advanced settings** | Collapsed by default. Contains **Output format**, **Add watermark**, **Random seed**, and **Callback URL**. MOV requires Seedance 2.5. |
 
-## Create video through the API
+### Cost and pre-hold
 
-Use `curl` and set `AIBAL_API_KEY` securely in your local environment. The following request creates a real task and may incur charges.
+When you submit, part of your balance is held up to the estimated maximum. This is the **Pre-hold amount**. After the task succeeds, you are charged for actual usage and the difference is returned. If the task fails or is cancelled, the full pre-hold amount is returned. With **Automatic duration** on, the estimate uses the model's maximum duration. The actual amounts are those shown on the page and in [usage records](https://aibal.ai/usage).
+
+### Cancel and delete
+
+- **Cancel task**: this button appears only for tasks that are still queued. After a successful cancellation, the full pre-hold amount is returned to your balance. Tasks that have started generating cannot be cancelled.
+- **Delete**: this button appears only for finished records whose charges are settled. Deleting only removes the record from history. Billing records are kept, and the deletion cannot be undone.
+
+## Create a video through the API
+
+Use `curl` and set the `AIBAL_API_KEY` environment variable securely on your machine. The create request below starts a real video task and incurs charges.
 
 <Note>
-The `seedance-2` endpoint is `/api/v3/contents/generations/tasks`, without `/v1`. Do not reuse another video model's endpoint or request body.
+The video endpoints use the prefix `/api/v3/contents/generations`, without `/v1`. Keys in a Seedance group can only use these endpoints. To query or cancel a task, or to query media, use the same API Key that created the task or uploaded the media.
 </Note>
+
+On the [API Key](/en/create-api-key) page, click **Use Key** to see call examples generated for the selected model and creation mode.
+
+### List available models
+
+```bash
+curl --fail-with-body https://aibal.ai/api/v3/contents/generations/models \
+  -H "Authorization: Bearer $AIBAL_API_KEY"
+```
+
+The `data` field of the response lists the models available to the current Key, with the duration range, resolutions, aspect ratios, creation modes, and output formats of each model.
 
 ### 1. Create a task
 
@@ -66,25 +112,134 @@ curl --fail-with-body https://aibal.ai/api/v3/contents/generations/tasks \
   -H "Authorization: Bearer $AIBAL_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "seedance-2",
-    "content": [{"text": "A blue cube rotates slowly on a clean white background, fixed camera"}],
+    "model": "seedance-2.5",
+    "content": [
+      {"type": "text", "text": "A blue cube rotates slowly on a clean white background, fixed camera"}
+    ],
     "duration": 4,
     "resolution": "480p",
-    "ratio": "1:1",
+    "ratio": "16:9",
     "generate_audio": false
   }' \
   -o video-task.json
 ```
 
-`content` must contain exactly one text item. The example matches the initial web settings; set `generate_audio` to `false`. Do not use `seedance-2-fast` or the `adaptive` ratio in this workflow.
+The response is saved to `video-task.json` in the current directory. Save its `id` (it looks like `seed_…`); you need it to query the task. A successful request only means the task was created. Check `status` to see whether it has finished.
 
-The response is saved as `video-task.json` in the current directory. Open the file and keep its `id` for later queries. A successful HTTP request returns task information; inspect `status` to determine whether generation has finished.
+#### Request parameters
 
-If your program retries creation requests, add an `Idempotency-Key` header: use a unique value for each new task, and keep that value and request body unchanged for retries of the same task. Do not use a new value simply because a request timed out.
+| Parameter | Required | Description |
+| --- | --- | --- |
+| `model` | Yes | Model name. See [Available models](#available-models). |
+| `content` | Yes | Prompt and media. See the format below. |
+| `duration` | No | Duration in seconds. Default `5`. The range depends on the model; `-1` means automatic duration. |
+| `resolution` | No | Default `720p`. The options depend on the model. |
+| `ratio` | No | `adaptive`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, `21:9`. Text to video defaults to `16:9`; other creation modes default to `adaptive`. |
+| `generate_audio` | No | Whether to generate audio. Default `true`. |
+| `output_format` | No | Default `mp4`. Only `seedance-2.5` supports `mov`. |
+| `watermark` | No | Whether to add a watermark. Default `false`. |
+| `seed` | No | Random seed, from `-1` to `4294967295`. |
+| `callback_url` | No | Callback URL. Must be a public HTTPS address of at most 1024 characters. |
 
-### 2. Query the task
+These parameters are not supported and return `400` if you send them: `return_last_frame`, `tools`, `web_search`, `draft`, and non-default values of `service_tier` and `execution_expires_after`.
 
-Replace the placeholder with the returned `id` and query using the original API Key:
+#### The `content` format
+
+The creation mode is determined by the media in `content`. You do not specify it separately.
+
+| Creation mode | What `content` contains |
+| --- | --- |
+| Text to video | Text only. The prompt is required. |
+| First frame | One image with `role` set to `first_frame`. The prompt is optional. |
+| First and last frames | One `first_frame` image and one `last_frame` image. The prompt is optional. |
+| Reference media | Text plus reference media. The prompt is required. |
+
+First-frame example:
+
+```json
+{
+  "model": "seedance-2.5",
+  "content": [
+    {"type": "text", "text": "The camera slowly pushes in"},
+    {"type": "image_url", "image_url": {"url": "https://example.com/first.png"}, "role": "first_frame"}
+  ],
+  "duration": 5
+}
+```
+
+Reference media example:
+
+```json
+{
+  "model": "seedance-2.5",
+  "content": [
+    {"type": "text", "text": "The character walks through the street in the reference style"},
+    {"type": "image_url", "image_url": {"url": "https://example.com/character.png"}, "role": "reference_image"},
+    {"type": "video_url", "video_url": {"url": "https://example.com/motion.mp4"}, "role": "reference_video"},
+    {"type": "audio_url", "audio_url": {"url": "https://example.com/voice.mp3"}, "role": "reference_audio"}
+  ]
+}
+```
+
+- Reference media mode accepts up to 9 reference images, 3 reference videos, and 3 reference audio files, with no more than 15 items in total. Reference audio requires at least one image or video.
+- First and last frames cannot be combined with reference media.
+- In the first-frame modes, the output aspect ratio follows the first frame.
+- A media address must be a public `https://` link or the `url` returned after you upload media.
+
+#### Avoid duplicate submissions
+
+If your program retries create requests, add an `Idempotency-Key` header of at most 255 characters. Use a unique value for each new task, and keep the value and the request body unchanged when you retry the same task. The existing task is then returned and you are not charged twice. The same value with a different request body returns `409`. Do not switch to a new value and resubmit just because a request timed out.
+
+### 2. Upload reference media (optional)
+
+You can upload media that has no public link. Upload with the same Key that you will use to create the task.
+
+```bash
+curl --fail-with-body https://aibal.ai/api/v3/contents/generations/reference-media \
+  -H "Authorization: Bearer $AIBAL_API_KEY" \
+  -F "file=@./first.png" \
+  -F "model=seedance-2.5" \
+  -o video-asset.json
+```
+
+| Type | Formats | Maximum file size |
+| --- | --- | --- |
+| Image | `jpg`, `jpeg`, `png`, `webp`, `bmp`, `tif`, `tiff`, `gif` | 30 MB |
+| Video | `mp4`, `mov` | 50 MB |
+| Audio | `wav`, `mp3` | 15 MB |
+
+The `status` field of the response is the review status: `processing` means under review, `active` means ready, and `failed` means rejected. While the status is `processing`, query with the `asset_key` from the response until it becomes `active`:
+
+```bash
+AIBAL_ASSET_KEY="REPLACE_WITH_ASSET_KEY"
+curl --fail-with-body \
+  "https://aibal.ai/api/v3/contents/generations/reference-media/$AIBAL_ASSET_KEY" \
+  -H "Authorization: Bearer $AIBAL_API_KEY"
+```
+
+Once the media is ready, put the `url` from the response into the `url` of the matching `content` item. Each uploaded file can be used in one task only, so use it soon after uploading.
+
+### 3. Get a quote (optional)
+
+The quote endpoint takes the same request body as task creation. It does not create a task and does not incur charges.
+
+```bash
+curl --fail-with-body https://aibal.ai/api/v3/contents/generations/quote \
+  -H "Authorization: Bearer $AIBAL_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "seedance-2.5",
+    "content": [{"type": "text", "text": "A blue cube rotates slowly"}],
+    "duration": 4,
+    "resolution": "480p"
+  }'
+```
+
+In the response, `estimated_amount_usd` is the estimated cost and `hold_amount_usd` is the amount held when the task is created.
+
+### 4. Query the task
+
+Replace the placeholder below with the `id` from the create response, and query with the same API Key:
 
 ```bash
 AIBAL_VIDEO_TASK_ID="REPLACE_WITH_TASK_ID"
@@ -94,43 +249,86 @@ curl --fail-with-body \
   -o video-status.json
 ```
 
-Open `video-status.json` to read the returned `status`. Query approximately every 5 seconds and increase the interval after temporary query errors. Do not create another task instead of querying the existing one.
+The result is saved to `video-status.json`. Open the file and check `status`. Query about every 5 seconds, and wait longer between queries after a temporary error. Do not create new tasks instead of querying.
 
 | `status` | What to do |
 | --- | --- |
-| `accepted`, `submitting`, `submitted`, `queued`, `running` | Processing continues; query again later. |
-| `succeeded` | Read `content.video_url`. |
-| `failed`, `expired` | Stop polling and inspect `error.code` and `error.message`. |
-| `unknown_submission` | The submission outcome is uncertain. Stop automatic retries, check tasks and usage, and contact support if needed. |
+| `accepted`, `submitting`, `submitted`, `queued`, `running` | The task is still in progress. Keep querying. |
+| `succeeded` | Generation is complete. Read `content.video_url`. |
+| `failed`, `expired` | Stop polling and check `error.code` and `error.message`. |
+| `cancelled` | The task was cancelled and the pre-hold amount was returned. |
+| `unknown_submission` | The submission result is uncertain. Stop automatic retries, check the task and your usage records, and contact support if needed. |
 
-### 3. Save the video
+The response also contains these commonly used fields:
 
-A successful result provides `content.video_url`. Open that URL or place it in the command below:
+| Field | Description |
+| --- | --- |
+| `cancellable` | When `true`, the task can be cancelled. |
+| `billing_status` | Charge status: `held` (held), `settling` (settling), `captured` (charged), `released` (returned), `reserve_failed` (hold failed). |
+| `estimated_amount_usd`, `hold_amount_usd`, `actual_amount_usd` | Estimated cost, pre-hold amount, and actual charge. |
+| `content.video_url_expires_at` | When the video link expires. |
+| `content.video_url_expired` | When `true`, the video link has expired. |
+| `usage` | Usage after the task completes. |
+
+### 5. Cancel the task (optional)
+
+You can cancel only a task whose query result has `cancellable` set to `true`, which means it is still queued and has not started generating.
+
+```bash
+curl --fail-with-body -X DELETE \
+  "https://aibal.ai/api/v3/contents/generations/tasks/$AIBAL_VIDEO_TASK_ID" \
+  -H "Authorization: Bearer $AIBAL_API_KEY"
+```
+
+After a successful cancellation, `status` becomes `cancelled` and the full pre-hold amount is returned. If the task has started generating, the request returns `409`; keep querying until the task ends.
+
+### 6. Save the result
+
+A successful response provides `content.video_url`. Open the address to view the video, or put it into the command below:
 
 ```bash
 AIBAL_VIDEO_URL="REPLACE_WITH_CONTENT_VIDEO_URL"
 curl --fail --location "$AIBAL_VIDEO_URL" --output generated-video.mp4
 ```
 
-Do not attach your aibal.ai API Key to the download request. Save the file promptly; do not treat the result URL as permanent storage.
+The download request does not need your aibal.ai API Key. The video link expires after about 24 hours and cannot be retrieved again, so save the video in time.
 
-## Frequently asked questions
+### Common errors
 
-### The button is disabled or no Key is available
+| HTTP status | Error code | What to do |
+| --- | --- | --- |
+| `400` | `invalid_request` | Check that the model, duration, resolution, aspect ratio, output format, and media meet the requirements of the selected model. |
+| `401` | `INVALID_API_KEY`, `API_KEY_DISABLED` | Check that the Key is correct and active. |
+| `402`, `403` | `INSUFFICIENT_BALANCE` | Your balance is too low. [Top up](/en/recharge) and try again. |
+| `403` | `SEEDANCE_GROUP_NOT_ALLOWED` | The Key does not belong to a Seedance video balance group. Use a different Key. |
+| `404` | `model_not_found` | The Key's group does not allow this model. |
+| `404` | `TASK_NOT_FOUND` | The task ID is wrong, or the Key used for the query is not the Key that created the task. |
+| `409` | `IDEMPOTENCY_CONFLICT` | The same `Idempotency-Key` was used with a different request body. |
+| `429` | `API_KEY_QUOTA_EXHAUSTED` | The Key quota is used up. Adjust the quota or use a different Key. |
 
-Select an active Key and enter a prompt. The Key's group must allow video generation; an account balance or access to text models alone does not provide video access.
+After your balance or Key quota runs out, you can still query and cancel tasks that were already created.
 
-### Can I cancel a submitted task?
+## FAQ
 
-Video task cancellation is currently unsupported. Closing or refreshing the page, or interrupting your local request, does not cancel a submitted task. Review the prompt and specifications before submitting.
+### The generate button is disabled, or no Key is available
 
-### The task completed but playback fails
+Select a Key first, then enter a prompt and add media as the selected creation mode requires. Media must be **Active**, and your balance must be at least the **Pre-hold amount**. Video generation also requires a Key in a Seedance video balance group. Having a balance or being able to call text models does not mean video access is enabled.
 
-Try **Open in new window**, then download the file. If it remains unavailable, keep the task ID and error details for support. Do not immediately create the same task again to obtain another URL.
+### Can I cancel after submitting
 
-### What about insufficient balance, invalid parameters, or an unknown status?
+You can cancel only tasks that are still queued; the page shows **Cancel task** for them. A task cannot be cancelled once it starts generating. Closing or refreshing the page, or interrupting a local request, does not cancel a submitted task.
 
-Check balance and Key quota for billing errors; verify model, duration, ratio, and resolution for input errors. For `unknown_submission` or a timeout, check **History** and [usage records](https://aibal.ai/usage) before retrying, to avoid duplicate tasks and charges.
+### The task is complete but the video does not play
+
+If the card says the video link has expired, the retention period of about 24 hours has passed. The video can no longer be played or downloaded; the order and billing records are kept. If the link has not expired, click **Open in a new tab**, then try downloading. If it still does not work, keep the task ID and error message for support. Do not immediately create the same task again just to get a new link.
+
+### After switching Keys, media needs to be uploaded again
+
+Uploaded media is tied to the Key used for the upload. After switching Keys, remove the media and upload it again.
+
+### What to do about low balance, invalid parameters, or an unknown status
+
+For low balance, check your balance and Key quota. For invalid parameters, check the model, duration, aspect ratio, resolution, and media. For `unknown_submission` or a network timeout, check **Generation history** and [usage records](https://aibal.ai/usage) first to avoid duplicate tasks and charges.
 
 <Warning>
 Do not share full API Keys, commands containing Keys, or private video URLs. Send support the task ID, error code, and a redacted description.

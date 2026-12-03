@@ -1,70 +1,83 @@
 ---
-title: "Try it in the web app"
-description: "Create your first image or video in the browser without installing a client"
+title: "Try the web app"
+description: "Generate and save your first image in the browser, with nothing to install"
 ---
 
-You can generate images and videos directly in aibal.ai. Start with one image to complete the full workflow: prepare your account, select a Key, and save the result.
+This page walks you through generating your first image in the browser, from preparing your account to saving the result. Generating in the browser is billed per call. It is not a free trial.
 
 ## Before you start
 
-Use a modern browser with access to [aibal.ai](https://aibal.ai/). You need a signed-in account, available balance or quota, and an API Key that supports the target model. Web usage may incur charges; this is not a promise of a free trial.
+- A browser that can open [aibal.ai](https://aibal.ai/).
+- An aibal.ai account. If you do not have one, [create an account](/en/register) first.
+- Available balance in your account. Charges are those currently shown in the console.
 
-## Complete your first generation
+## Generate your first image
 
-<Frame caption="The first visit to Image Studio. Create an API Key if none is available.">
-  <img src="/images/text-to-image-en.png" alt="Image Studio showing the Key preparation message and generation controls" />
+<Frame caption="Image Studio with an API Key selected and no generation task submitted">
+  <img src="/images/text-to-image-en.png" alt="Image Studio: API Key, Model, and Ratio and size settings on the left; reference image and prompt areas on the right" />
 </Frame>
 
 <Steps>
-  <Step title="Register and sign in">
-    Existing users can [sign in](https://aibal.ai/login). New users should follow [Register an account](/en/register) before opening the console.
+  <Step title="Sign in to the console">
+    Open the [sign-in page](https://aibal.ai/login), enter your email and password, and click **Sign In**.
   </Step>
   <Step title="Check your balance">
-    Check the available balance in the console. If needed, follow [Top up your account](/en/recharge) to use USDT or a redemption code. Available methods and credited amounts follow the current page.
+    Check your account balance in the top-right corner of the page. If it is too low, follow [Add funds](/en/recharge) to top up with USDT or redeem a code.
   </Step>
-  <Step title="Prepare an API Key">
-    Follow [Create an API Key](/en/create-api-key), choose a recognizable name, and select a group that supports image generation. Select the Key in the web page; do not paste it into your prompt.
+  <Step title="Create an API Key for image generation">
+    Follow [Create an API Key](/en/create-api-key). Under **Provider**, select **OpenAI**. Under **Group**, select an OpenAI group that supports image generation.
   </Step>
   <Step title="Open Image Studio">
-    Open [Image Studio](https://aibal.ai/image-studio) and select your **API Key**. Keep automatic size and quality, one image, and PNG format. Do not add a reference.
+    Click **Image Studio** in the sidebar, or open [Image Studio](https://aibal.ai/image-studio) directly.
   </Step>
-  <Step title="Enter a prompt and generate">
-    Enter “An orange kitten by a sunny window, watercolor illustration, no text” and click **Generate**. Keep the page open while the request runs.
+  <Step title="Select your API Key">
+    Select the API Key you just created from the **API Key** dropdown. Keep the other settings at their defaults: **Ratio and size** set to **Auto**, **Quality** set to **Auto**, and **Output count** set to 1.
+
+    If the page shows **No API Key available for image generation**, click **Create API Key**, create one, and return to this page.
   </Step>
-  <Step title="Save the image and review usage">
-    Click **Preview** and **Download** on the completed result. Open [usage records](https://aibal.ai/usage) to review the call. Save your image before refreshing or leaving Image Studio.
+  <Step title="Enter a prompt">
+    In **Prompt**, enter: "An orange kitten sitting by a window, watercolor illustration, no text".
+  </Step>
+  <Step title="Generate the image">
+    Click **Generate**. The task status moves from **Submitting** to **Processing** and then to **Completed**. Keep the page open while you wait.
+  </Step>
+  <Step title="Save the image">
+    On the result card, click **Preview** to view the image and **Download** to save it. The result list is cleared when you refresh or leave the page, so download first.
+  </Step>
+  <Step title="Review your usage">
+    Open [Usage Records](https://aibal.ai/usage) and check the charge for this call.
   </Step>
 </Steps>
 
-You should now have an image saved locally. To adjust the subject, style, or references, read [Text to image (web and API)](/en/text-to-image).
+You should now have an image saved on your computer and a matching call in your usage records.
 
-## Choose what to try next
+## What to do next
 
-| Your goal | Where to go |
+| What you want to do | Where to go |
 | --- | --- |
-| Adjust image settings or edit references | [Text to image](/en/text-to-image) |
-| Generate a short video | [Text to video](/en/text-to-video); start with 4 seconds and 480p |
-| Connect a coding tool | [Integration overview](/en/integrations) |
-| Review requests and spending | [Usage records](https://aibal.ai/usage) in the console |
+| Adjust image settings, or edit an image with reference images | [Text to image](/en/text-to-image) |
+| Generate a video | [Text to video](/en/text-to-video) |
+| Connect models to a local coding tool | [Integration overview](/en/integrations) |
+| Review calls and charges | [Usage Records](https://aibal.ai/usage) |
 
 ## Frequently asked questions
 
-### Why does web generation require an API Key?
+### Why does generating in the browser need an API Key?
 
-The studio submits requests using your selected Key. Its status, group, quota, and model permissions affect the result; signing in does not replace these requirements.
+Image Studio and Video Studio make calls with the API Key you select, and bill them to that API Key's group. Signing in alone is not enough to generate.
 
-### Why can't I generate even with a balance?
+### I have balance, but I still cannot generate
 
-Check whether the Key is active, within quota, and in a group that supports the model. Follow the specific error message instead of repeatedly clicking Generate.
+Check the status, quota, and group of your API Key. Image Studio needs an OpenAI group that supports image generation. Video Studio needs a Seedance video balance group. A grayed-out API Key in the dropdown cannot be selected, and the reason is shown next to it, such as **Disabled**, **Quota exhausted**, **Expired**, or **Group disabled**.
 
 ### Can I close the page and come back?
 
-Image results belong to the current page session, so download them first. Submitted videos are available under **History**; closing the page does not cancel generation. If the connection drops or the status is uncertain, check tasks and usage before retrying.
+Image Studio keeps results only on the current page, so download them before you close it. A submitted video task stays in **Generation history** in Video Studio, and closing the page does not cancel it. If the network drops or the result is unclear, check [Usage Records](https://aibal.ai/usage) before you submit again.
 
 ### Can I use a phone?
 
-Use the same website in your mobile browser. Tap **Generation settings** or **Video settings** to expand collapsed controls. Download and save behavior depends on your browser.
+Yes. Open the same address in your phone's browser. When the settings area is collapsed, tap **Generation settings** in Image Studio or **Creation settings** in Video Studio to expand it.
 
 <Warning>
-Keep passwords and API Keys out of prompts. Before sharing a screenshot, check the Key selector, API examples, account details, and generated content for sensitive information.
+Never put a password or an API Key in a prompt. Before you share a screenshot of the page, check the API Key dropdown, the request example, and your account details so that nothing sensitive is exposed.
 </Warning>

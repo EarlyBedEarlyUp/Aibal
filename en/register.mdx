@@ -1,51 +1,54 @@
 ---
 title: "Create an account"
-description: "Complete email verification and open the aibal.ai dashboard"
+description: "Sign up for aibal.ai with your email and open the console"
 ---
 
-Create an aibal.ai account with your email address. After registration, you can review the services, models, and billing rules currently available in the dashboard.
+Sign up for aibal.ai with an email address and a password. Once your account is created, you are signed in and taken to the console.
 
-<Frame caption="The aibal.ai registration page">
-  <img src="/images/register-en.png" alt="The aibal.ai registration page with empty email, password, confirmation, invitation code, and promo code fields" />
+<Frame caption="Sign-up page (form not yet filled in)">
+  <img src="/images/register-en.png" alt="Create Account form with Email, Password, Confirm Password, Invitation Code (optional), and Promo Code (optional) fields and a Continue button" />
 </Frame>
 
 ## Before you start
 
-- Use an email address that can receive messages. The verification code is sent there.
-- Your password must contain at least 6 characters. Use a password that you do not reuse elsewhere.
-- Invitation and promo codes are optional when the fields are shown.
+- Have an email address you can receive mail at. When email verification is required, the code is sent to this address.
+- Choose a password of at least 6 characters.
+- If you have an invitation code or a promo code, keep it at hand. Whether these fields appear, and whether they are required, depends on what the sign-up page currently shows.
 
-## Registration steps
+## Sign up
 
 <Steps>
-  <Step title="Open the registration page">
-    Open [aibal.ai](https://aibal.ai), click **Get started**, and then choose **Register** on the sign-in page.
+  <Step title="Open the sign-up page">
+    Open the [sign-up page](https://aibal.ai/register). You can also click **Sign up** at the bottom of the [sign-in page](https://aibal.ai/login).
 
-    You can also open the [registration page](https://aibal.ai/register) directly.
+    If the page shows **Registration is currently disabled. Please contact the administrator.**, you cannot sign up on your own right now.
   </Step>
   <Step title="Enter your email">
-    Enter an address you can access in the **Email** field. Check the spelling before continuing.
+    Enter your email address in **Email** and check the spelling.
   </Step>
-  <Step title="Create and confirm a password">
-    Enter a password with at least 6 characters, then enter it again in **Confirm password**. The two values must match.
+  <Step title="Set a password">
+    Enter a password of at least 6 characters in **Password**, then enter it again in **Confirm Password**. Both entries must match.
 
-    Select the eye icon to check the value you entered.
+    Click the eye icon on the right of a field to see what you typed.
   </Step>
-  <Step title="Add optional codes">
-    Enter an **Invitation code** or **Promo code** if you have one. Leave these fields empty when you do not have a code.
-  </Step>
-  <Step title="Send the verification email">
-    Click **Continue**. aibal.ai sends a verification code to your email and opens the verification page.
+  <Step title="Enter your invitation code and promo code">
+    If the page shows **Invitation Code** or **Promo Code**, enter your code in the matching field. You can leave a field marked **(optional)** empty. If **Invitation Code** has no such mark, you must fill it in.
 
-    If the page reports that registration is unavailable, your email domain is not supported, or a code is invalid, follow the message on the page.
+    The page checks each code automatically. A valid invitation code shows **Invitation code is valid**. A valid promo code shows the bonus balance you will receive after signing up.
   </Step>
-  <Step title="Verify your email">
-    Open the message from aibal.ai, copy the 6-digit code, and enter it on the verification page.
+  <Step title="Complete any checks the page asks for">
+    If a human-verification challenge appears below the form, complete it. If the page asks you to accept the user agreement, read it and accept. Skip this step if neither appears.
+  </Step>
+  <Step title="Submit the form">
+    Click **Continue**. The page moves to **Verify Your Email**, and a verification code is sent to your email address.
 
-    Click **Verify and create account**. If the message does not arrive, check your spam folder and use **Resend code**.
+    If the button reads **Create Account** instead, email verification is not required. Clicking it creates your account and opens the console, so you can skip the next step.
   </Step>
-  <Step title="Open the dashboard">
-    After verification, aibal.ai creates the account and opens the dashboard. Review the available groups, models, balance, and billing rules before making a request.
+  <Step title="Enter the email verification code">
+    Open your inbox and find the 6-digit code in the verification email. Return to the page, enter the code in **Verification Code**, and click **Verify & Create Account**.
+  </Step>
+  <Step title="Open the console">
+    After verification, the page confirms that your account was created and opens the console **Dashboard**.
   </Step>
 </Steps>
 
@@ -53,31 +56,36 @@ Create an aibal.ai account with your email address. After registration, you can 
 
 | Field | Required | Description |
 | --- | --- | --- |
-| Email | Yes | Receives verification codes and account notices |
-| Password | Yes | At least 6 characters |
-| Confirm password | Yes | Re-enter the same password |
-| Invitation code | No | Use when you have an invitation |
-| Promo code | No | Use when you have a valid promotion |
+| **Email** | Yes | Used to sign in and to receive the verification code. |
+| **Password** | Yes | At least 6 characters. |
+| **Confirm Password** | Yes | Enter the same password again. |
+| **Invitation Code** | Depends on the page | Optional when marked **(optional)**. Otherwise, you must enter a valid invitation code. |
+| **Promo Code** | No | A valid promo code adds bonus balance after you sign up. The amount is shown on the page. |
 
-## After registration
+## After you sign up
 
-1. Confirm that your email can receive account notices.
-2. Review your balance, available plans, and models in the dashboard.
-3. Read the limits, validity period, and billing rules for the selected group.
-4. Follow [Create an API Key](/en/create-api-key) to create a key for API calls.
+1. Check your account balance in the top-right corner of the page. Your starting balance and available services are those currently shown in the console.
+2. If your balance is too low, follow [Add funds](/en/recharge) to top up or redeem a code.
+3. Follow [Create an API Key](/en/create-api-key), then [try the web app](/en/web-quickstart).
 
-Initial balance, trial entitlements, and available services depend on what your console shows after registration. To add balance, follow [Account top-up](/en/recharge), then [Create an API Key](/en/create-api-key) to prepare your integration.
-
-## Troubleshooting
+## Frequently asked questions
 
 ### I did not receive the verification code
 
-Check your spam or filtered-mail folders and confirm that the email address is correct. After a short wait, select **Resend code**. Avoid clicking the resend control repeatedly.
+Check your spam folder first, and make sure you typed the email address correctly. When the countdown on the verification page ends, click **Resend verification code**.
 
-### Can I add an invitation or promo code later?
+### The page says my email domain is not allowed
 
-Follow the rules shown on the registration page and for the current promotion. If you need to use a code, enter it before selecting **Continue**.
+If the page says your email domain is not allowed, sign up again with a different email address. If the message lists **Allowed domains**, use an address in one of them.
 
-### What should I do after registration?
+### The verification page says the session expired
 
-Review your available group and balance, then create an API key. Never share your password, email verification code, or API key in screenshots, repositories, or chats.
+If the page shows **Session expired**, click **Back to registration**, then fill in and submit the form again.
+
+### I already have an account. How do I sign in?
+
+Open the [sign-in page](https://aibal.ai/login), enter your email and password, and click **Sign In**. If you forgot your password, click **Forgot password?** and follow the instructions to reset it.
+
+<Warning>
+Never share your password or email verification code with anyone, and keep them out of screenshots, chat messages, and code repositories.
+</Warning>

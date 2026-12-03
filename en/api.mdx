@@ -1,24 +1,114 @@
 ---
-title: "API integration guides"
-description: "Choose the text-client, image or video guide for examples and troubleshooting"
+title: "API guide"
+description: "Find the endpoints and authentication headers, verify your API key, and open the text, image, and video guides"
 ---
 
-Clients and media models use different protocols and paths. Open the relevant guide and use the address, model and request format that match your Key's group.
+You can call aibal.ai from your own program with an API key. This page covers the endpoints and authentication, walks you through a first request, and links to the full guide for each API.
 
-## Choose an integration
+## Before you start
 
-<Card title="Integration overview" href="/en/integrations">
-  Check the base URL, authentication and model ID, then open the Codex or Claude Code guide.
-</Card>
+- [Create an API key](/en/create-api-key). Make sure it is enabled and its group supports the model you want to call.
+- Check that your account balance and key quota are sufficient. [Add funds](/en/recharge) first if needed.
+- Install `curl` on your machine.
+
+Save the key in the `AIBAL_API_KEY` environment variable in your terminal. Replace `YOUR_API_KEY` with your full API key:
+
+```bash
+export AIBAL_API_KEY="YOUR_API_KEY"
+```
+
+The commands on this page read the key from this variable.
+
+## Authentication
+
+Send your API key in a request header with every request. Use any one of these three forms:
+
+| Header | Value | Typically used by |
+| --- | --- | --- |
+| `Authorization` | `Bearer YOUR_API_KEY` | `curl` and OpenAI-compatible clients |
+| `x-api-key` | `YOUR_API_KEY` | Anthropic-compatible clients |
+| `x-goog-api-key` | `YOUR_API_KEY` | Gemini-compatible clients |
+
+Do not put the key in the URL query string. `/v1` endpoints return `400` when a request includes a `key` or `api_key` query parameter.
+
+## Endpoints
+
+The base URL for all endpoints is `https://aibal.ai`.
+
+| Purpose | Method and path | Guide |
+| --- | --- | --- |
+| List the models your key can use | `GET /v1/models` | [Verify your key](#verify-your-key) |
+| Text chat (OpenAI Chat Completions format) | `POST /v1/chat/completions` | [Send your first text request](#send-your-first-text-request) |
+| Text chat (OpenAI Responses format) | `POST /v1/responses` | [Codex](/en/codex) |
+| Text chat (Anthropic Messages format) | `POST /v1/messages` | [Claude Code](/en/claude-code) |
+| Text chat (Gemini native format) | `POST /v1beta/models/{model}:generateContent` | — |
+| Generate an image | `POST /v1/images/generations` | [Text to image](/en/text-to-image) |
+| Edit an image from reference images | `POST /v1/images/edits` | [Text to image](/en/text-to-image) |
+| Create a video task | `POST /api/v3/contents/generations/tasks` | [Text to video](/en/text-to-video) |
+| Check a video task | `GET /api/v3/contents/generations/tasks/{task_id}` | [Text to video](/en/text-to-video) |
+
+The endpoints and models a key can call depend on its group. Available models, prices, and quotas are those currently shown in the console.
+
+<Note>
+Video endpoints use the prefix `/api/v3/contents/generations`, without `/v1`. Do not reuse the path of one API for another.
+</Note>
+
+## Verify your key
+
+Send this request to list the models your key can use:
+
+```bash
+curl --fail-with-body https://aibal.ai/v1/models \
+  -H "Authorization: Bearer $AIBAL_API_KEY"
+```
+
+The `data` array in the response lists the models. Each item's `id` is the model ID you put in a request. This request only reads the model list and does not call a model.
+
+## Send your first text request
+
+Replace `YOUR_MODEL_ID` with a model ID returned in the previous step, then run the command. This request calls a model and may incur charges.
+
+```bash
+curl --fail-with-body https://aibal.ai/v1/chat/completions \
+  -H "Authorization: Bearer $AIBAL_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "YOUR_MODEL_ID",
+    "messages": [
+      {"role": "user", "content": "Reply with: connected"}
+    ]
+  }'
+```
+
+The model's answer is in `choices[0].message.content`. After the request succeeds, open [Usage](https://aibal.ai/usage) and check the time, key, and model of this call.
+
+## Image and video APIs
 
 <Card title="Image API" href="/en/text-to-image">
-  Find generation, editing and Base64 or URL result-saving examples.
+  Generate images with `/v1/images/generations` and edit images from reference images with `/v1/images/edits`. The guide uses the model `gpt-image-2.6-sunburst` and shows how to save results returned as `b64_json` or `url`.
 </Card>
 
 <Card title="Video API" href="/en/text-to-video">
-  Find Seedance task creation, status queries and download examples.
+  Create, check, and cancel video tasks with the endpoints under `/api/v3/contents/generations`. The guide covers five models: `seedance-2.5`, `seedance-2`, `seedance-2-fast`, `seedance-2-mini`, and `seedance-2-haiwai`.
 </Card>
 
-<Note>
-Create and enable an API Key, then confirm model access and quota. Store the Key in an environment variable or trusted secret manager. Do not embed it in public browser code or reuse one API's path for another.
-</Note>
+<Card title="Coding tools" href="/en/integrations">
+  Connect your API key to Claude Code, Codex, or CC Switch.
+</Card>
+
+## Common errors
+
+| HTTP status | Error code | What to do |
+| --- | --- | --- |
+| `400` | `api_key_in_query_deprecated` | Move the key from the URL query string to a request header. |
+| `401` | `API_KEY_REQUIRED` | The request has no key. Check the header name and that the environment variable is set in the current terminal. |
+| `401` | `INVALID_API_KEY`, `API_KEY_DISABLED` | Check that the key is complete and enabled. |
+| `403` | `API_KEY_EXPIRED` | The key has expired. Use another key or change its expiration in the console. |
+| `403` | `ACCESS_DENIED` | Your IP address is not allowed by this key's IP restriction. |
+| `403` | `INSUFFICIENT_BALANCE` | Your balance is too low. [Add funds](/en/recharge) and try again. |
+| `404` | `not_found_error` | The key's group does not support this endpoint or model. Use a key from the right group and check the model ID. |
+| `429` | `API_KEY_QUOTA_EXHAUSTED` | The key's quota is used up. Raise the quota or use another key. |
+
+<Warning>
+Keep your API key in an environment variable or a trusted secret manager. Never put it in public web code, a repository, a screenshot, or a chat. If a key leaks, disable it in the console right away and create a new one.
+</Warning>

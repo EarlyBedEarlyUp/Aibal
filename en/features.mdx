@@ -1,28 +1,81 @@
 ---
-title: "Platform capabilities and guides"
-description: "Explore user benefits and find the relevant workflow"
+title: "Feature overview"
+description: "See what the aibal.ai console offers, where to find each feature, and which guide to read"
 ---
 
-The core advantages page brings together the platform's benefits and capabilities. Choose a creation or integration guide based on what you want to do.
+This page lists what you can do after signing in to aibal.ai, with the entry point and guide for each feature.
 
-## Explore and use
+<Note>
+Whether a feature is available depends on the group your API Key belongs to. Available models, prices, and sidebar items are those currently shown in the console.
+</Note>
 
-<Card title="Core advantages" href="/en/selling-points">
-  Learn about a shared entry point, browser-based creation and client integrations.
-</Card>
+## Features
+
+| Feature | Where to find it | What it does |
+| --- | --- | --- |
+| Image Studio | **Image Studio** in the sidebar, or open `/image-studio` | Generate images from a prompt, and add reference images to edit an image |
+| Video Studio | **Text to Video** in the sidebar, or open `/video-studio` | Submit video tasks, view the generation history, and download videos |
+| API Key management | **API Keys** in the sidebar | Create API Keys, set the group, quota, and expiration, and view setup details |
+| Tool integration | **Use Key** on the **API Keys** page | View the client setup supported by the Key's group, such as Codex CLI and Claude Code |
+| Top-up and redemption | **Recharge / Subscription** and **Redeem** in the sidebar | Top up your balance, buy a subscription, or redeem a code |
+| Usage checks | **Dashboard** and **Usage** in the sidebar | View your balance and cost summary, and check individual request records |
+
+## Image Studio
+
+In **Image Studio**, you can generate images from a prompt or add reference images to edit an existing image.
+
+- **Model**: choose **GPT Image 2.6 Sunburst** (default), **GPT Image 2.6 Flare**, **GPT Image 2.5 Sunburst**, or **GPT Image 2.5 Flare**.
+- **API Key**: the page lists only Keys bound to an OpenAI group that supports image generation.
+- **Reference images**: add up to 4 images in PNG, JPEG, or WebP format.
+- **Results**: the result list exists only in the current page session. Download the images you need before you refresh or leave the page.
+
+For the steps and the image API, see [Text to image](/en/text-to-image).
+
+## Video Studio
+
+In **Video Studio**, you can submit video tasks, then follow progress, play, and download videos under **Generation history**.
+
+- **Model**: Seedance 2.5, Seedance 2, Seedance 2 Fast, Seedance 2 Mini, and Seedance 2 Haiwai are supported. The models your Key can actually use are those in the **Model** list on the page.
+- **API Key**: the page lists only Keys that belong to a Seedance video balance group.
+- **Creation mode**: **Text to video**, **First frame**, **First and last frames**, and **Reference media**.
+- **Billing**: when you submit, part of your balance is held up to the estimated maximum. The page shows this as the **Pre-hold amount**. After the task succeeds, you are charged for actual usage and the difference is returned.
+- **Cancellation**: you can click **Cancel task** while a task is still queued, and the full pre-hold amount is returned. Tasks that have started generating cannot be cancelled.
+- **Download**: the video link expires after about 24 hours, so download the video soon after the task completes.
+
+For the steps and the video API, see [Text to video](/en/text-to-video).
+
+## API Keys and tool integration
+
+On the **API Keys** page, click **Create API Key** to create a separate API Key for each tool or project. You can set these options:
+
+- **Group**: determines which models the Key can call.
+- **Quota Limit**: the maximum amount the Key can spend.
+- **Rate Limit**: the maximum amount the Key can spend within each 5-hour, 1-day, and 7-day window.
+- **Expiration**: the Key stops working after this date.
+- **IP Restriction**: use an **IP Whitelist** or **IP Blacklist** to control which IP addresses can use the Key.
+
+After creating a Key, click **Use Key** to view the client setup for it. See [Create an API Key](/en/create-api-key) for the full steps and the [integration overview](/en/integrations) for each tool.
+
+## Balance and usage
+
+- **Top-up and redemption**: top up on the **Recharge / Subscription** page and redeem codes on the **Redeem** page. The available payment methods and amount limits are those currently shown on the page. See [Add funds](/en/recharge) for the steps.
+- **Dashboard**: view your balance, today's requests, today's cost, and token usage.
+- **Usage**: filter request records by time, API Key, model, and more, or click **Export CSV**. See [Key security and cost checks](/en/security-billing) for how to check them.
+
+## Related guides
 
 <Card title="Text to image" href="/en/text-to-image">
-  Generate images online, edit references and call the image API.
+  Image Studio steps, settings, and image API examples.
 </Card>
 
 <Card title="Text to video" href="/en/text-to-video">
-  Submit video tasks, check progress and download results.
+  Video Studio steps, billing, and video API examples.
+</Card>
+
+<Card title="Create an API Key" href="/en/create-api-key">
+  Create a Key, choose a group, and set a quota and expiration.
 </Card>
 
 <Card title="Integration overview" href="/en/integrations">
-  Choose the address, protocol and model settings for your client.
+  Addresses and setup for cc-switch, Codex, and Claude Code.
 </Card>
-
-<Note>
-Availability depends on your account, the API Key's group and model permissions. Check balance and quota before generating; do not assume every model is enabled.
-</Note>

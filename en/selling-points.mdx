@@ -1,55 +1,55 @@
 ---
 title: "Key benefits"
-description: "Bring AI creation, tool integrations, and cost management into one workflow"
+description: "How aibal.ai handles account management, web creation, tool integration, and cost checks"
 ---
 
-aibal.ai helps reduce repeated setup so you can focus on creating and building. Try a workflow in the browser, connect a tool or application when needed, and review usage in the same console.
+This page describes the main characteristics of aibal.ai and points to the page or guide for each one. For where to find each feature, see the [feature overview](/en/features).
 
-## Manage everything in one account
+## One account for balance, API Keys, and usage
 
-Top up your balance, create API keys, review usage, and manage existing entitlements in one place. Moving between workflows does not require learning another account management interface.
+You top up, create API Keys, and review usage records in one console. Requests from image generation, video generation, and coding tools are all recorded under the same account.
 
-For example, use separate keys for daily coding, image assets, and test scripts, then review their usage records.
+For example, you can create separate API Keys for daily coding, image generation, and test scripts, then filter **Usage** by **API Key** to see how much each one used.
 
-## Move from browser trials to API use
+## Try on the web first, then connect your program
 
-Start with [image generation](/en/text-to-image) or [video generation](/en/text-to-video). For repeatable tasks or an integration in your product, use the API examples in those guides.
+You can generate results in **Image Studio** and **Video Studio** first to check the output and the cost. When you need to run tasks in bulk or build them into your product, use the API examples in [Text to image](/en/text-to-image) and [Text to video](/en/text-to-video).
 
-Both browser and API requests must meet service group, balance, and quota requirements. A browser trial does not mean a free request.
+Web generation and API calls both use your API Key. The same group, balance, and Key quota limits apply, and both incur charges.
 
-## Work with your existing coding tools
+## Support for common coding tools
 
-Follow the [cc-switch](/en/cc-switch), [Codex](/en/codex), or [Claude Code](/en/claude-code) guide. Choose visual configuration management or direct client configuration.
+The documentation includes setup guides for [cc-switch](/en/cc-switch), [Codex](/en/codex), and [Claude Code](/en/claude-code). On the **API Keys** page, click **Use Key** to view the client setup for that Key.
 
-Different tools use different protocols and URL formats. Each guide explains the required address, including whether to add `/v1`.
+Tools differ in protocol and address format. For example, some addresses need `/v1` and some do not. Use the address given in each guide.
 
-## Review usage and costs
+## Usage and cost you can check request by request
 
-Use **Dashboard** for an overview and **Usage** for available model, token, and cost details. Begin with a small task, check the result and actual cost, then decide how much to use.
+The **Dashboard** shows your balance, today's requests, today's cost, and token usage. **Usage** lists the model, usage, and cost of each request. You can filter it by time, API Key, and model, or export it as CSV.
 
-Image and video billing may differ from text model billing. Check current service prices, multipliers, and rules rather than assuming one price or discount applies to every model.
+For a video task, the estimated cost is held when you submit. After the task completes, you are charged for actual usage and the difference is returned. Image, video, and text models are billed differently, and prices are those currently shown in the console.
 
-## Separate keys by purpose
+## Separate limits for each API Key
 
-Create a dedicated API key for each project and set its quota and expiry. Configure IP or rate limits when needed to reduce the impact of misuse.
+When you create an API Key, you can set a **Quota Limit**, **Rate Limit**, **Expiration**, and **IP Restriction**. With a **Quota Limit** set, a leaked or misused Key cannot spend more than that limit.
 
-A key quota controls that key's spending; it does not add account balance. Changing keys does not bypass group permissions or account limits.
+A **Quota Limit** only caps what the Key can spend. It does not add to your account balance. Switching Keys does not change which models a group allows. See [Create an API Key](/en/create-api-key) for how to set these.
 
-## Suitable workflows
+## Use cases
 
-| Scenario | Recommended approach |
+| Use case | Suggested approach |
 | --- | --- |
-| Learning and personal creation | Start with a [web trial](/en/web-quickstart) to understand results and costs |
-| Everyday AI coding | Select an [integration guide](/en/integrations) and use a dedicated coding key |
-| Scripts and automation | Use the relevant API, retain request or task identifiers, and avoid blind retries when the outcome is unclear |
-| Multiple projects | Use separate keys for projects or environments with suitable quotas and expiry; do not share the main account password with everyone |
+| Learning and personal creation | Follow [Try it in the web app](/en/web-quickstart) once to see the result and the cost |
+| Daily coding | Pick a tool in the [integration overview](/en/integrations) and create a dedicated API Key for coding |
+| Scripts and automation | Call the relevant API and save the task ID. If a result is unclear, check **Usage** before you retry |
+| Multiple projects | Use a separate API Key for each project or environment, each with its own quota and expiration. Do not share your account password |
 
-## Check three things before you start
+## Checks before you start
 
-1. **Capability**: the selected group must provide your intended model and feature.
-2. **Cost**: review balance, key quota, pricing, and expiry for your task.
-3. **Result**: use a small request to check output quality and tool compatibility.
+1. **Model availability**: the group your API Key belongs to supports the model you want.
+2. **Balance**: your account balance and Key quota cover the task.
+3. **Result**: make one small request first to check the output and tool compatibility.
 
 <Tip>
-Read the [platform overview](/en/platform-overview) for the full workflow, or [register an account](/en/register) to get started.
+If this is your first time, read the [platform overview](/en/platform-overview) or [create an account](/en/register).
 </Tip>

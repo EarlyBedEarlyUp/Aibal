@@ -11,17 +11,17 @@ Describe an image in the browser or call the same capability from your applicati
 - Check your account balance and Key quota; [top up](/en/recharge) if needed. Web generation also incurs usage charges.
 - Upload only images you have permission to process. Keep passwords, identity documents, and other sensitive content out of your references.
 
-Available models, parameters, and pricing follow the current console. This guide uses the online studio's `gpt-image-2` model.
+Available models, parameters, and pricing follow the current console. This guide uses the online studio's default model, `gpt-image-2.6-sunburst`.
 
 ## Generate images in the browser
 
-<Frame caption="Image Studio. No API Key has been created yet; prepare one before generating.">
-  <img src="/images/text-to-image-en.png" alt="Image Studio showing prompt and reference controls and the no-active-Key message" />
+<Frame caption="Image Studio with an API Key selected and no generation task submitted">
+  <img src="/images/text-to-image-en.png" alt="Image Studio: API Key, Model, and Ratio and size settings on the left; reference image and prompt areas on the right" />
 </Frame>
 
 <Steps>
   <Step title="Open Image Studio">
-    Open [Image Studio](https://aibal.ai/image-studio) and select an **API Key** in the settings area. If no active Key is available, choose **Manage API Keys**, create or enable one, then return.
+    Open [Image Studio](https://aibal.ai/image-studio) and select an **API Key** in the settings area. The list shows only Keys bound to an OpenAI group that supports image generation. Keys that are disabled, out of quota, expired, or in a disabled group appear grayed out and cannot be selected. If the page reports that no API Key is available for image generation, choose **Create API Key**, create a matching Key, then return.
   </Step>
   <Step title="Choose image settings">
     For your first image, keep **Ratio and size: Auto**, **Quality: Auto**, **Output count: 1**, and **Output format: PNG**. Grayed-out sizes are unavailable; a visible option does not necessarily mean it is supported.
@@ -51,7 +51,7 @@ The current Image Studio result list belongs to this page session. Download imag
 
 | Field | How to use it |
 | --- | --- |
-| **Model** | The page currently shows `gpt-image-2`; your Key's group must allow this model. |
+| **Model** | Choose **GPT Image 2.6 Sunburst** (default), **GPT Image 2.6 Flare**, **GPT Image 2.5 Sunburst**, or **GPT Image 2.5 Flare** from the list. The matching API model names are `gpt-image-2.6-sunburst`, `gpt-image-2.6-flare`, `gpt-image-2.5-sunburst`, and `gpt-image-2.5-flare`; your Key's group must allow the selected model. |
 | **Ratio and size** | Use **Auto**. Only enabled options are available; fixed sizes cannot be selected while grayed out. |
 | **Quality** | Auto, Low, Medium, or High. Start with Auto and adjust after reviewing the result. |
 | **Output count** | The page offers 1–4 images. Start with 1; requesting more may increase the charge. |
@@ -76,7 +76,7 @@ curl --fail-with-body https://aibal.ai/v1/images/generations \
   -H "Authorization: Bearer $AIBAL_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-image-2",
+    "model": "gpt-image-2.6-sunburst",
     "prompt": "An orange kitten by a sunny window, watercolor illustration, no text",
     "n": 1,
     "output_format": "png",
@@ -103,7 +103,7 @@ Replace `/path/to/reference.png` with your actual file path. This endpoint uses 
 curl --fail-with-body https://aibal.ai/v1/images/edits \
   -H "Authorization: Bearer $AIBAL_API_KEY" \
   -F "image[]=@/path/to/reference.png" \
-  --form-string "model=gpt-image-2" \
+  --form-string "model=gpt-image-2.6-sunburst" \
   --form-string "prompt=Keep the subject and replace the background with light blue" \
   --form-string "n=1" \
   --form-string "output_format=png" \
@@ -117,14 +117,14 @@ Repeat `-F "image[]=@..."` for additional references. Save the response in the s
 
 #### Clients with an image executor
 
-For Keys in an OpenAI group, the console provides two Codex configurations: **Compatibility mode** and **API Key Mode**. Compatibility mode keeps the older client setup; **API Key Mode** authorizes the image executor in clients that support this feature.
+For Keys in an OpenAI group, the console provides two Codex configurations: **Compatibility mode** and **API Key Mode (recommended)**. Compatibility mode keeps the older client setup; API Key Mode authorizes the image executor in clients that support this feature.
 
 <Steps>
   <Step title="Open the Key configuration">
     In the aibal.ai API Key list, locate a Key in an OpenAI group, click **Use Key**, and select **Codex CLI**.
   </Step>
   <Step title="Select API Key Mode">
-    Under **Codex authentication mode**, select **API Key Mode**, then choose your operating system. This option appears only for the corresponding group and client selections.
+    Under **Codex authentication mode**, select **API Key Mode (recommended)**, then choose your operating system. This option appears only for the corresponding group and client selections.
   </Step>
   <Step title="Save the complete configuration">
     Save the generated configuration as instructed. If a model catalog file is required, save that too. Back up existing settings first; do not mix this setup with manual `env_key` settings or Compatibility mode's `auth.json` fragments. Copied settings contain your real Key and must be kept private on your device.
@@ -144,7 +144,7 @@ You can use this instruction:
 
 ```text
 Generate one watercolor kitten illustration using https://aibal.ai/v1/images/generations.
-Read AIBAL_API_KEY from the environment. Use model gpt-image-2, n=1, output_format=png, and omit size.
+Read AIBAL_API_KEY from the environment. Use model gpt-image-2.6-sunburst, n=1, output_format=png, and omit size.
 Submit only one generation request. Do not retry automatically if the connection drops or the outcome is uncertain.
 Decode b64_json or download the returned url and save the result as assets/kitten.png in this project.
 Do not print the API Key, write it into source code, or include it in the final response.
@@ -154,9 +154,9 @@ Confirm that the execution environment can read the variable and make network re
 
 ## Frequently asked questions
 
-### No active API Key or permission denied
+### No API Key available for image generation, or permission denied
 
-Check that your Key is active, unexpired, within quota, and in a group that supports the image model. Signing in does not grant every Key image access. See [Create an API Key](/en/create-api-key).
+Image Studio lists only Keys bound to an OpenAI group that supports image generation. Check that your Key is active, unexpired, within quota, and in an enabled group that supports the image model. Signing in does not grant every Key image access. See [Create an API Key](/en/create-api-key).
 
 ### Why are fixed sizes unavailable?
 
